@@ -1,169 +1,908 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Lead Machine for Freelancers — Stop Chasing Clients | $49</title>
-  <meta name="description" content="AI Lead Machine for Freelancers: 12 automations, 60 prompts and a Notion CRM that bring clients to you. Launch price $29 for the first 100 buyers, then $49 one-time. Instant download, 14-day refund.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Lead Machine for Freelancers — Stop chasing clients. Let AI bring them to you.">
-  <meta property="og:description" content="12 automations, 60 prompts, Notion CRM for freelancers and small agencies. Launch price $29 for the first 100 buyers.">
-  <meta property="og:url" content="https://ai-lead-machine-store.vercel.app/">
-  <meta property="og:site_name" content="AI Lead Machine">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Lead Machine for Freelancers — Stop chasing clients.">
-  <meta name="twitter:description" content="12 automations, 60 prompts, Notion CRM. Launch price $29 for the first 100 buyers, then $49 one-time.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lead Machine for Freelancers — Stop Chasing Clients | $49</title>
+<meta name="description" content="AI Lead Machine for Freelancers: 12 automations, 60 prompts and a Notion CRM that bring clients to you. Launch price $29 for the first 100 buyers, then $49 one-time. Instant download, 14-day refund.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Lead Machine for Freelancers — Stop chasing clients. Let AI bring them to you.">
+<meta property="og:description" content="12 automations, 60 prompts, Notion CRM for freelancers and small agencies. Launch price $29 for the first 100 buyers.">
+<meta property="og:url" content="https://ai-crew-kit-store.vercel.app/">
+<meta property="og:site_name" content="AI Lead Machine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Lead Machine for Freelancers — Stop chasing clients.">
+<meta name="twitter:description" content="12 automations, 60 prompts, Notion CRM. Launch price $29 for the first 100 buyers, then $49 one-time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2b8bf2; --blue-hover:#1f78dc; --ink:#14161c; --muted:#7b7f8a;
+  --hair:#e6e7ea; --paper:#fff; --bg:#bdbdbd; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue)}
+img{max-width:100%}
+.sheet{max-width:1480px;margin:0 auto;background:var(--paper);padding:6px}
+.serif{font-family:"Newsreader","Iowan Old Style",Georgia,serif;font-weight:340;font-optical-sizing:auto}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--blue);color:#fff;border:0;border-radius:0;cursor:pointer;
+  font-size:16px;font-weight:500;height:52px;padding:0 32px;text-decoration:none;
+  transition:background .25s var(--ease),color .25s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--blue-hover)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--blue);color:#fff}
+.btn-block{width:100%}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:clamp(440px,46.6vw,calc(100svh - 12px));overflow:hidden;
+  background:#8fb8e8 url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70") center/cover no-repeat}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.nav{position:absolute;top:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
+.nav-box{display:flex;align-items:center;gap:10px;background:#fff;width:min(344px,56vw);height:52px;padding:0 3px 0 14px}
+.nav-box .glyph{flex:none;width:22px;height:22px;color:var(--ink)}
+.wordmark{font-size:22px;font-weight:500;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-btn{margin-left:auto;flex:none;width:46px;height:46px;background:var(--blue);border:0;border-radius:0;cursor:pointer;position:relative;padding:0}
+.menu-btn span{position:absolute;left:14px;width:18px;height:2px;background:#fff;transition:top .3s var(--ease)}
+.menu-btn span:first-child{top:20px}
+.menu-btn span:last-child{top:26px}
+.menu-btn:hover span:first-child{top:17px}
+.menu-btn:hover span:last-child{top:29px}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-link{color:#fff;text-decoration:none;font-size:15px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.28)}
+.nav-link:hover{text-decoration:underline}
+.menu-panel{position:absolute;top:74px;left:14px;background:#fff;border:1px solid var(--hair);
+  box-shadow:0 12px 32px rgba(20,22,28,.16);min-width:250px;padding:6px 0;display:none;z-index:6}
+.menu-panel.open{display:block}
+.menu-panel a{display:block;padding:11px 18px;color:var(--ink);text-decoration:none;font-size:15px}
+.menu-panel a:hover{background:#f4f5f6;color:var(--blue)}
+.hero-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;
+  color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  text-shadow:0 1px 8px rgba(0,0,0,.32);transition:opacity .6s var(--ease);pointer-events:none}
+.hero-hint.gone{opacity:0}
+
+/* ---------- intro / headline / logos ---------- */
+.intro{padding:58px 20px 0;text-align:center}
+.used-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.fade-line{flex:1;max-width:340px;height:1px;background:linear-gradient(to right,transparent,var(--hair))}
+.fade-line.r{background:linear-gradient(to left,transparent,var(--hair))}
+.avatars{display:flex;flex:none}
+.av{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-7px;
+  background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094139_ba6408ec-3977-49ad-bba9-e0e20f5f557a.png&w=200&q=85");
+  background-size:44px 44px;box-shadow:0 1px 3px rgba(0,0,0,.18);
+  opacity:0;transform:scale(.4);animation:pop .5s var(--ease) forwards}
+.av:first-child{margin-left:0}
+.av1{background-position:0 0;animation-delay:.05s}
+.av2{background-position:-22px 0;animation-delay:.15s}
+.av3{background-position:0 -22px;animation-delay:.25s}
+.av4{background-position:-22px -22px;animation-delay:.35s}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.divider{width:1px;height:22px;background:var(--hair);flex:none}
+.used-text{font-size:17px;color:var(--muted);white-space:nowrap}
+.headline{font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spacing:-.045em;margin:36px 0 0}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line-in{display:block;transform:translateY(112%);transition:transform 1s var(--ease)}
+.line:nth-child(2) .line-in{transition-delay:90ms}
+.in .line-in{transform:none}
+.logos{margin-top:66px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);overflow:hidden}
+.track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+.logos:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-33.333%)}}
+.cell{width:224.5px;height:67px;flex:none;display:flex;align-items:center;justify-content:center;gap:9px;
+  border-left:1px solid var(--hair);color:var(--muted);font-size:19px;white-space:nowrap;
+  transition:background .25s var(--ease),color .25s var(--ease);user-select:none}
+.cell:first-child{border-left:0}
+.cell:hover{background:#f7f7f8;color:var(--ink)}
+.cell svg{flex:none;width:19px;height:19px}
+.wm-light{font-weight:400}
+.wm-semi{font-weight:600}
+.wm-gemini{font-family:"Newsreader","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:400;font-size:21px}
+.wm-x{font-weight:600;font-size:21px;letter-spacing:-.02em}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- features ---------- */
+.features{padding:clamp(70px,10.4vw,150px) 4.2vw 0}
+.feat-grid{display:grid;grid-template-columns:1fr 43.5%;gap:5vw;align-items:stretch}
+.tabbar{position:relative;background:var(--blue);width:min(580px,100%);height:52px;padding:6px;display:flex}
+.tab{flex:1;position:relative;z-index:2;background:transparent;border:0;border-radius:0;color:#fff;font-size:14px;cursor:pointer;padding:0;transition:color .3s var(--ease)}
+.tab.active{color:var(--ink)}
+.slab{position:absolute;top:6px;bottom:6px;background:#fff;z-index:1;transition:left .55s var(--ease),width .55s var(--ease)}
+.prog{position:absolute;bottom:0;height:2px;z-index:3;pointer-events:none}
+.prog-fill{height:100%;background:#fff;width:0}
+.feat-head{font-size:clamp(34px,3.75vw,54px);line-height:1.02;letter-spacing:-.02em;max-width:8.7em;margin:36px 0 0}
+.feat-para{font-size:17.5px;color:var(--muted);max-width:27.5em;margin:20px 0 0}
+.swap{transition:filter .28s var(--ease),transform .28s var(--ease),opacity .28s var(--ease)}
+.swap.out{filter:blur(6px);transform:translateY(14px);opacity:0}
+.feat-items{display:grid;grid-template-columns:1fr 1fr;gap:30px 32px;margin-top:52px}
+.fitem .fic{color:var(--blue);margin-bottom:11px}
+.fitem .fic svg{width:22px;height:22px;display:block}
+.fitem h4{font-size:16.5px;font-weight:500;margin:0 0 4px}
+.fitem p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.img-card{position:relative;min-height:clamp(340px,37.5vw,540px);perspective:900px}
+.img-clip{position:absolute;inset:0;overflow:hidden}
+.img-bg{position:absolute;inset:-12px;background:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094339_21b17037-cb1b-43e1-9e92-030a5e55fb67.png&w=1400&q=88") center/cover no-repeat;will-change:transform}
+.chart{position:absolute;top:-26px;right:-10px;width:54%;max-width:340px;z-index:3;
+  background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:10px;padding:10px;box-shadow:0 18px 44px rgba(20,22,28,.22);will-change:transform}
+.chart-panel{position:relative;background:#fff;border-radius:6px;padding:16px 16px 12px}
+.bars{position:relative;display:flex;align-items:flex-end;gap:7px;height:132px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar{width:100%;max-width:22px;background:#e8eaed;border-radius:3px 3px 0 0;height:0;transition:height .9s var(--ease);position:relative}
+.bar.hot{background:var(--blue)}
+.bar .dot{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--blue);display:none}
+.bar .dash{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:14px;height:2px;background:#fff;display:none}
+.bar.hot .dot,.bar.hot .dash{display:block}
+.guide{position:absolute;left:0;right:0;border-top:1px dashed #fff;filter:drop-shadow(0 1px 1px rgba(20,22,28,.22));z-index:2;pointer-events:none}
+.guide .tag{position:absolute;left:-2px;top:0;transform:translateY(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.days{display:flex;gap:7px;margin-top:9px}
+.days span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
+
+/* ---------- pricing ---------- */
+.pricing{padding:clamp(70px,9vw,130px) 4.2vw 0;text-align:center}
+.price-card{max-width:620px;margin:0 auto;border:1px solid var(--hair);padding:46px 42px 40px;text-align:left}
+.price-name{font-size:19px;font-weight:500;margin:0}
+.price{font-size:76px;line-height:1;letter-spacing:-.03em;margin:16px 0 4px}
+.price small{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:26px;font-weight:500;letter-spacing:0}
+.price-note{color:var(--muted);margin:0}
+.launch-badge{display:inline-block;background:#eaf3fe;color:#1f78dc;padding:6px 11px;font-size:14px;font-weight:500;margin-top:14px}
+.includes{list-style:none;padding:0;margin:28px 0}
+.includes li{position:relative;padding:10px 0 10px 30px;border-top:1px solid var(--hair);font-size:16px}
+.includes li::before{content:"";position:absolute;left:3px;top:17px;width:13px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg) translateY(-2px)}
+.guarantee{color:var(--muted);font-size:14.5px;margin:16px 0 0}
+.guarantee a{color:var(--ink)}
+.checkout-msg{margin:14px 0 0;font-size:14.5px;color:var(--muted)}
+
+/* ---------- lead ---------- */
+.lead{padding:clamp(70px,9vw,130px) 4.2vw;text-align:center}
+.lead h2{font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.lead .sub{color:var(--muted);font-size:17.5px;max-width:34em;margin:14px auto 0}
+.lead-form{display:flex;gap:10px;justify-content:center;max-width:660px;margin:28px auto 0;flex-wrap:wrap}
+.lead-form input{font:inherit;font-size:16px;padding:0 16px;height:52px;border:1px solid var(--hair);border-radius:0;background:#fff;color:var(--ink);flex:1;min-width:190px}
+.lead-form input:focus{outline:none;border-color:var(--blue)}
+.lead-msg{margin:16px 0 0;font-size:15px}
+
+/* ---------- night band ---------- */
+.night{position:relative;height:clamp(300px,31vw,460px);overflow:hidden;
+  background:#0b1026 url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88") center/cover no-repeat}
+.night canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.night-content{position:absolute;inset:0;z-index:4;color:#fff;padding:36px 4.2vw;display:flex;flex-direction:column;pointer-events:none}
+.night-content .btn{pointer-events:auto}
+.night-head{font-size:clamp(36px,4.4vw,64px);line-height:.98;letter-spacing:-.03em;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.night-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.night-foot p{margin:0;max-width:34em;font-size:16.5px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+
+/* ---------- faq / footer ---------- */
+.faq{padding:clamp(60px,8vw,110px) 4.2vw;max-width:860px;margin:0 auto}
+.faq h2{font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 26px}
+.faq details{border-top:1px solid var(--hair);padding:19px 0}
+.faq details:last-child{border-bottom:1px solid var(--hair)}
+.faq summary{cursor:pointer;font-size:17.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:24px;font-weight:400;line-height:1;flex:none}
+.faq details[open ] summary::after{content:"\2013"}
+.faq details p{color:var(--muted);margin:12px 0 4px;max-width:56em}
+footer{padding:0 4.2vw 36px}
+.foot-top{border-top:1px solid var(--hair);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14.5px}
+.foot-top a{color:var(--ink);text-decoration:none}
+.foot-top a:hover{color:var(--blue)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:28px;font-size:13.5px;color:var(--muted)}
+.foot-row a{color:var(--muted);text-decoration:none}
+.foot-row a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .nav-link{display:none}
+  .nav-box{height:46px}
+  .menu-btn{width:40px;height:40px}
+  .menu-btn span{left:11px}
+  .menu-btn span:first-child{top:17px}
+  .menu-btn span:last-child{top:23px}
+  .menu-btn:hover span:first-child{top:14px}
+  .menu-btn:hover span:last-child{top:26px}
+  .btn{height:46px;padding:0 22px}
+  .feat-grid{grid-template-columns:1fr}
+  .img-card{order:-1}
+  .cell{width:170px}
+  .chart{right:0}
+  .used-text{white-space:normal}
+}
+@media (max-width:480px){
+  .feat-items{grid-template-columns:1fr}
+  .chart{width:66%}
+  .price{font-size:60px}
+  .price-card{padding:36px 24px 30px}
+  .nav-right{gap:14px}
+}
+</style>
 </head>
 <body>
-  <header class="nav">
-    <a class="logo" href="/">👻 AI Lead Machine</a>
-    <nav>
-      <a href="#inside">What's inside</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-small" href="#pricing">Get it — $49</a>
+<div class="sheet">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas id="hero-canvas" aria-label="Torn sky — move your cursor to tear the paper"></canvas>
+    <nav class="nav">
+      <div class="nav-box">
+        <svg class="glyph" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2 20 A18 18 0 0 1 20 2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="2" r="2.4" fill="currentColor"/></svg>
+        <span class="wordmark">AI Lead Machine</span>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" href="#lead">Free starter pack</a>
+        <button class="btn" data-buy>Get it — $29</button>
+      </div>
     </nav>
-  </header>
+    <div class="menu-panel" id="menu-panel">
+      <a href="#features">What&rsquo;s inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#lead">Free starter pack</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:hello@ceyo.si">Contact — hello@ceyo.si</a>
+    </div>
+    <p class="hero-hint" id="hero-hint">Move to tear the sky</p>
+  </section>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <p class="eyebrow">A digital system by Hamza Hassan Elgzairy · from the maker of Ceyo</p>
-      <h1>Stop chasing clients.<br><span class="accent">Let AI bring them to you.</span></h1>
-      <p class="sub">AI Lead Machine for Freelancers — 12 automations, 60 prompts and a Notion CRM that find leads, enrich them, write personal outreach and follow up for you. Built for freelancers and small agencies who are tired of cold DMs going nowhere.</p>
-      <div class="cta-row">
-        <button class="btn btn-primary" id="buy-top" data-buy>Get it now — $29 launch price</button>
-        <a class="btn btn-ghost" href="#inside">See what's inside ↓</a>
+  <!-- ============ INTRO ============ -->
+  <section class="intro">
+    <div class="used-row">
+      <span class="fade-line" aria-hidden="true"></span>
+      <span class="avatars" aria-hidden="true">
+        <span class="av av1"></span><span class="av av2"></span><span class="av av3"></span><span class="av av4"></span>
+      </span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="used-text">Built for freelancers, agencies &amp; solo founders</span>
+      <span class="fade-line r" aria-hidden="true"></span>
+    </div>
+    <h1 class="headline serif reveal-lines">
+      <span class="line"><span class="line-in">Stop Chasing Clients.</span></span>
+      <span class="line"><span class="line-in">Let AI Bring Them to You.</span></span>
+    </h1>
+  </section>
+
+  <!-- ============ LOGO STRIP ============ -->
+  <div class="logos" aria-label="Works with">
+    <div class="track" id="logo-track">
+      <div class="cell wm-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg>ChatGPT</div>
+      <div class="cell wm-semi"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6M15.3 4.7L4.7 15.3" stroke="currentColor" stroke-width="1.2"/></svg>Claude</div>
+      <div class="cell wm-gemini"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1l2.1 6.9L19 10l-6.9 2.1L10 19l-2.1-6.9L1 10l6.9-2.1z"/></svg>Gemini</div>
+      <div class="cell wm-semi"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1.6"/><path d="M6 14.5v-9l7 6v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Notion</div>
+      <div class="cell wm-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" stroke="currentColor" stroke-width="1.6"/><path d="M3 5.5l7 5.5 7-5.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Gmail</div>
+      <div class="cell wm-semi"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1.6"/><text x="10" y="13.6" text-anchor="middle" font-size="8.5" font-weight="600" fill="currentColor" stroke="none">in</text></svg>LinkedIn</div>
+      <div class="cell wm-x">X</div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <div class="feat-grid">
+      <div class="feat-col">
+        <div class="tabbar rv" id="tabbar" style="--d:0ms" role="tablist" aria-label="Features">
+          <div class="slab" id="slab"></div>
+          <button class="tab active" role="tab" data-tab="0">Outreach</button>
+          <button class="tab" role="tab" data-tab="1">Automation</button>
+          <button class="tab" role="tab" data-tab="2">Analytics</button>
+          <button class="tab" role="tab" data-tab="3">Integrations</button>
+          <div class="prog" id="prog"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+        <h2 class="feat-head serif swap rv" id="feat-head" style="--d:60ms">Find leads without the grind</h2>
+        <p class="feat-para swap rv" id="feat-para" style="--d:80ms">Lead capture, enrichment and scoring find the people already looking for what you do — and rank them so you chase only the ones worth your time.</p>
+        <div class="feat-items rv" id="feat-items" style="--d:140ms">
+          <div class="fitem"><div class="fic" data-icon="target"></div><h4>Lead capture</h4><p>Find people already looking for what you do.</p></div>
+          <div class="fitem"><div class="fic" data-icon="user"></div><h4>Enrichment</h4><p>Turn a name into a real profile.</p></div>
+          <div class="fitem"><div class="fic" data-icon="gauge"></div><h4>Scoring</h4><p>Rank every lead by how hot it is.</p></div>
+          <div class="fitem"><div class="fic" data-icon="list"></div><h4>Fresh lists</h4><p>A new lead list every week.</p></div>
+        </div>
       </div>
-      <p class="trust">Launch price $29 for the first 100 buyers, then $49 · One-time payment · Instant download · 14-day money-back guarantee</p>
-    </section>
-
-    <!-- WHAT'S INSIDE -->
-    <section id="inside" class="section">
-      <h2>What's inside the system</h2>
-      <p class="section-sub">A complete client-getting machine: from finding the right people to getting paid on time.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="icon">🎯</div>
-          <h3>Lead capture</h3>
-          <p>Find people who are already looking for what you do — where to look, what to search, and how to build a fresh lead list every week without buying a database.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🧠</div>
-          <h3>Enrich &amp; score leads</h3>
-          <p>Turn a name into a real profile: what they need, what they can pay, and how hot they are. Score every lead so you spend time only on the ones worth chasing.</p>
-        </div>
-        <div class="card">
-          <div class="icon">✉️</div>
-          <h3>Personalised outreach</h3>
-          <p>60 copy-paste prompts that write outreach that sounds like you, not a robot — cold emails, DMs and follow-ups tailored to each lead's actual work.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🔁</div>
-          <h3>Follow-up automations</h3>
-          <p>12 automations that follow up, nudge and re-engage leads for you, so no warm lead ever goes cold because you forgot to reply.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🧾</div>
-          <h3>Invoice reminders</h3>
-          <p>Polite, automatic invoice reminders and payment follow-ups — get paid on time without the awkward "just checking in" emails.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🗓️</div>
-          <h3>Content calendar + Notion CRM</h3>
-          <p>A Notion CRM to track every lead, deal and invoice, plus a content calendar that keeps you visible while the machine works in the background.</p>
+      <div class="img-card rv" id="img-card" style="--d:120ms">
+        <div class="img-clip"><div class="img-bg" id="img-bg"></div></div>
+        <div class="chart" id="chart">
+          <div class="chart-panel">
+            <div class="bars" id="bars">
+              <div class="guide" id="guide"><span class="tag" id="chart-tag">New leads</span></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+              <div class="bar-col"><div class="bar"><span class="dot"></span><span class="dash"></span></div></div>
+            </div>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section how">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><strong>Buy &amp; download</strong> — pay once, get the files instantly. No account, no subscription.</li>
-        <li><strong>Set up your machine</strong> — duplicate the Notion CRM, copy the prompts into ChatGPT, Claude or Gemini (free tiers work).</li>
-        <li><strong>Run your first lead sprint</strong> — build a lead list, score it, and send your first personalised outreach the same day.</li>
-        <li><strong>Follow up on autopilot</strong> — the automations keep every conversation warm while you do the work you were hired for.</li>
-      </ol>
-    </section>
+  <!-- ============ PRICING ============ -->
+  <section class="pricing" id="pricing">
+    <div class="price-card rv">
+      <p class="price-name">AI Lead Machine for Freelancers</p>
+      <p class="price serif"><small>$</small>49</p>
+      <p class="price-note">one-time payment · no subscription · no hidden fees</p>
+      <p><span class="launch-badge">🚀 Launch offer: $29 for the first 100 buyers — then $49.</span></p>
+      <ul class="includes">
+        <li>12 lead &amp; follow-up automations (step-by-step setup)</li>
+        <li>60 copy-paste prompts for outreach, follow-up &amp; closing</li>
+        <li>Notion CRM — leads, deals, invoices &amp; pipeline</li>
+        <li>Lead scoring system — know who is worth your time</li>
+        <li>Invoice reminder templates that get you paid</li>
+        <li>Content calendar to stay visible while the machine runs</li>
+        <li>Free updates for life</li>
+      </ul>
+      <button class="btn btn-block" data-buy>Buy now — $29 launch price</button>
+      <p class="guarantee">🛡️ 14-day money-back guarantee — if the system isn&rsquo;t for you, email <a href="mailto:hello@ceyo.si">hello@ceyo.si</a> within 14 days for a full refund.</p>
+      <p id="checkout-msg" class="checkout-msg" hidden></p>
+    </div>
+  </section>
 
-    <!-- PRICING -->
-    <section id="pricing" class="section">
-      <h2>One price. Yours forever.</h2>
-      <div class="price-card">
-        <p class="price-name">AI Lead Machine for Freelancers</p>
-        <p class="price"><span class="currency">$</span>49</p>
-        <p class="price-note">one-time payment · no subscription · no hidden fees</p>
-        <p class="launch-badge">🚀 Launch offer: $29 for the first 100 buyers — then $49.</p>
-        <ul class="includes">
-          <li>✓ 12 lead &amp; follow-up automations (step-by-step setup)</li>
-          <li>✓ 60 copy-paste prompts for outreach, follow-up &amp; closing</li>
-          <li>✓ Notion CRM — leads, deals, invoices &amp; pipeline</li>
-          <li>✓ Lead scoring system — know who is worth your time</li>
-          <li>✓ Invoice reminder templates that get you paid</li>
-          <li>✓ Content calendar to stay visible while the machine runs</li>
-          <li>✓ Free updates for life</li>
-        </ul>
-        <button class="btn btn-primary btn-block" data-buy>Buy now — $49</button>
-        <button class="btn btn-ghost btn-block" data-buy data-provider="kashier">Pay with Kashier — card / wallet (EGP)</button>
-        <p class="guarantee">🛡️ 14-day money-back guarantee — if the system isn't for you, email hello@ceyo.si within 14 days for a full refund.</p>
-        <p class="secure">Secure checkout · Instant download after payment</p>
-        <p id="checkout-msg" class="checkout-msg" hidden></p>
+  <!-- ============ LEAD CAPTURE ============ -->
+  <section class="lead" id="lead">
+    <h2 class="serif rv">Not ready yet? Get the free starter pack.</h2>
+    <p class="sub rv" style="--d:60ms">10 of the best outreach prompts + the lead-scoring checklist, free in your inbox. No spam — one useful email a week at most.</p>
+    <form id="lead-form" class="lead-form rv" style="--d:120ms">
+      <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" class="btn">Send me the free pack</button>
+    </form>
+    <p id="lead-msg" class="lead-msg" hidden></p>
+  </section>
+
+  <!-- ============ NIGHT BAND ============ -->
+  <section class="night" id="night">
+    <canvas id="night-canvas" aria-label="Day torn away to reveal a starry night"></canvas>
+    <div class="night-content">
+      <h2 class="night-head serif reveal-lines">
+        <span class="line"><span class="line-in">Turn Leads Into</span></span>
+        <span class="line"><span class="line-in">Clients.</span></span>
+      </h2>
+      <div class="night-foot">
+        <p>Every lead, outreach and follow-up in one place, so the next client is always obvious.</p>
+        <button class="btn btn-white" data-buy>Get it — $29</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- EMAIL CAPTURE -->
-    <section class="section lead">
-      <h2>Not ready yet? Get the free starter pack.</h2>
-      <p class="section-sub">10 of the best outreach prompts + the lead-scoring checklist, free in your inbox. No spam — one useful email a week at most.</p>
-      <form id="lead-form" class="lead-form">
-        <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
-        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit" class="btn btn-primary">Send me the free pack</button>
-      </form>
-      <p id="lead-msg" class="lead-msg" hidden></p>
-    </section>
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq">
+    <h2 class="serif rv">Frequently asked questions</h2>
+    <details class="rv" style="--d:0ms">
+      <summary>Is this a Ceyo subscription?</summary>
+      <p>No. AI Lead Machine is a separate, one-time digital product — automations, prompts and templates. It does <strong>not</strong> include a Ceyo subscription or access to the Ceyo app. It shows you how to get clients with the AI tools you already use.</p>
+    </details>
+    <details class="rv" style="--d:60ms">
+      <summary>Do I need a paid ChatGPT / Claude / Gemini plan?</summary>
+      <p>No. The system is designed to work on the free tiers of ChatGPT, Claude and Gemini. A paid plan makes everything faster and handles bigger lead lists, but it is not required.</p>
+    </details>
+    <details class="rv" style="--d:120ms">
+      <summary>What exactly do I get after I pay?</summary>
+      <p>Instant download links for the 12 automations (with setup guides), the 60 prompts, the Notion CRM, the lead-scoring system, the invoice templates and the content calendar. Everything is yours to keep and use forever, including future updates.</p>
+    </details>
+    <details class="rv" style="--d:180ms">
+      <summary>How does the launch price work?</summary>
+      <p>The first 100 buyers pay $29. After that the price goes up to $49 — permanently. There is no discount code to hunt for; the launch price applies automatically while spots remain.</p>
+    </details>
+    <details class="rv" style="--d:240ms">
+      <summary>What licence do I get?</summary>
+      <p>A personal licence: use the system for your own freelance work or your own small agency. You may not resell, redistribute or share the files publicly.</p>
+    </details>
+    <details class="rv" style="--d:300ms">
+      <summary>What is your refund policy?</summary>
+      <p>14 days, no questions asked. If the system isn&rsquo;t for you, email <a href="mailto:hello@ceyo.si">hello@ceyo.si</a> within 14 days of purchase and you get a full refund.</p>
+    </details>
+  </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <h2>Frequently asked questions</h2>
-      <div class="faq">
-        <details>
-          <summary>Is this a Ceyo subscription?</summary>
-          <p>No. AI Lead Machine is a separate, one-time digital product — automations, prompts and templates. It does <strong>not</strong> include a Ceyo subscription or access to the Ceyo app. It shows you how to get clients with the AI tools you already use.</p>
-        </details>
-        <details>
-          <summary>Do I need a paid ChatGPT / Claude / Gemini plan?</summary>
-          <p>No. The system is designed to work on the free tiers of ChatGPT, Claude and Gemini. A paid plan makes everything faster and handles bigger lead lists, but it is not required.</p>
-        </details>
-        <details>
-          <summary>What exactly do I get after I pay?</summary>
-          <p>Instant download links for the 12 automations (with setup guides), the 60 prompts, the Notion CRM, the lead-scoring system, the invoice templates and the content calendar. Everything is yours to keep and use forever, including future updates.</p>
-        </details>
-        <details>
-          <summary>How does the launch price work?</summary>
-          <p>The first 100 buyers pay $29. After that the price goes up to $49 — permanently. There is no discount code to hunt for; the launch price applies automatically while spots remain.</p>
-        </details>
-        <details>
-          <summary>What licence do I get?</summary>
-          <p>A personal licence: use the system for your own freelance work or your own small agency. You may not resell, redistribute or share the files publicly.</p>
-        </details>
-        <details>
-          <summary>What is your refund policy?</summary>
-          <p>14 days, no questions asked. If the system isn't for you, email <a href="mailto:hello@ceyo.si">hello@ceyo.si</a> within 14 days of purchase and you get a full refund.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
+  <!-- ============ FOOTER ============ -->
   <footer>
-    <p>👻 AI Lead Machine — by <a href="https://ceyo.si">Ceyo</a></p>
-    <p>Questions? <a href="mailto:hello@ceyo.si">hello@ceyo.si</a></p>
-    <p class="copy">© 2026 Hamza Hassan Elgzairy. All rights reserved.</p>
+    <div class="foot-top">
+      <span>👻 AI Lead Machine — by <a href="https://ceyo.si">Ceyo</a> (ceyo.si)</span>
+      <span>Questions? <a href="mailto:hello@ceyo.si">hello@ceyo.si</a></span>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Hamza Hassan Elgzairy</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Status</a></span>
+    </div>
   </footer>
+</div>
+<script src="app.js"></script>
 
-  <script src="app.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= torn-paper sky shader (hand-written WebGL, no libraries) ================= */
+var SKY='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88';
+var PAINT='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093759_e422d95f-ccf0-42a4-ad64-da55c989689a.png&w=2400&q=88';
+var HAND='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094238_0cb8b41c-6868-49d6-b48c-0012d95b2932.png&w=900&q=90';
+var NIGHT='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88';
+
+var VS='attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.0,1.0);}';
+var FS=[
+'precision highp float;',
+'uniform vec2 u_res;',
+'uniform float u_time;',
+'uniform float u_open;',
+'uniform float u_split;',
+'uniform int u_mode;',
+'uniform vec2 u_ptr;',
+'uniform vec2 u_live;',
+'uniform float u_liveOn;',
+'uniform vec4 u_tears[18];',
+'uniform float u_life[18];',
+'uniform float u_now;',
+'uniform int u_count;',
+'uniform sampler2D u_sky;',
+'uniform sampler2D u_under;',
+'uniform sampler2D u_hand;',
+'float hash21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}',
+'float vnoise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+' return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),u.x),mix(hash21(i+vec2(0.,1.)),hash21(i+vec2(1.,1.)),u.x),u.y);}',
+'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<4;i++){v+=a*vnoise(p);p=p*2.03+vec2(17.3,9.1);a*=0.5;}return v;}',
+'float smax(float a,float b,float k){float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(a,b,h)+k*h*(1.0-h);}',
+'vec2 coverUV(vec2 p,float aspect,float ta){',
+' vec2 uv=vec2(p.x/aspect+0.5,p.y+0.5);',
+' if(aspect>ta){uv.y=(uv.y-0.5)*(ta/aspect)+0.5;}else{uv.x=(uv.x-0.5)*(aspect/ta)+0.5;}',
+' return uv;}',
+'void main(){',
+' float aspect=u_res.x/u_res.y;',
+' vec2 p=(gl_FragCoord.xy/u_res-0.5);p.x*=aspect;',
+' float field=-1.0;',
+' vec2 holeC=vec2(0.0,-0.03);',
+' if(u_mode==0){',
+'  vec2 q=p-holeC;q.x/=0.86;',
+'  float n=fbm(q*3.0+vec2(4.7,2.3));',
+'  field=0.235*u_open-length(q)+(n-0.5)*0.16;',
+' }else{',
+'  float x0=(0.60-0.5)*aspect;',
+'  float rag=(vnoise(vec2(p.y*3.0,7.0))-0.5)*0.34;',
+'  float lineX=mix(aspect*0.5+0.2,x0+0.08*p.y+rag,u_split);',
+'  field=p.x-lineX;',
+' }',
+' for(int i=0;i<18;i++){',
+'  if(i>=u_count)break;',
+'  float age=u_now-u_tears[i].w;',
+'  float life=u_life[i];',
+'  if(age<0.0||age>life)continue;',
+'  float tt=age/life;',
+'  float grow=smoothstep(0.0,0.07,tt)*(1.0-smoothstep(0.6,1.0,tt));',
+'  field=smax(field,u_tears[i].z*grow-distance(p,u_tears[i].xy),0.045);',
+' }',
+' if(u_liveOn>0.5){field=smax(field,0.075-distance(p,u_live),0.045);}',
+' field+=(vnoise(p*13.0)-0.5)*0.10+(vnoise(p*42.0)-0.5)*0.044+(vnoise(p*120.0)-0.5)*0.012;',
+' float t=u_time;',
+' vec2 drift=vec2(0.012*sin(t*3.14159265/60.0),0.0);',
+' vec2 warp=0.006*vec2(fbm(p*3.0+vec2(t*0.02,0.0)),fbm(p*3.0+vec2(0.0,t*0.017)));',
+' vec2 skyP=(p+drift+warp+u_ptr*0.012)/1.06;',
+' vec3 skyCol=texture2D(u_sky,coverUV(skyP,aspect,16.0/9.0)).rgb;',
+' vec2 paintP=(p-u_ptr*0.032)/1.10;',
+' vec3 underCol=texture2D(u_under,coverUV(paintP,aspect,16.0/9.0)).rgb;',
+' underCol*=mix(0.42,1.0,smoothstep(0.0,0.075,field));',
+' float coreW=0.007+0.016*vnoise(p*30.0+vec2(3.1,8.7));',
+' float mCore=smoothstep(-coreW,-coreW+0.002,field)*(1.0-smoothstep(-0.002,0.002,field));',
+' float fibre=vnoise(p*180.0);',
+' vec3 coreCol=vec3(0.984,0.980,0.965)*(0.94+0.06*fibre);',
+' coreCol*=1.0-0.12*smoothstep(-0.004,0.0,field);',
+' float lip=smoothstep(-coreW-0.05,-coreW,field);',
+' skyCol*=1.0-0.13*lip;',
+' float hi=smoothstep(-coreW-0.012,-coreW-0.006,field)*(1.0-smoothstep(-coreW-0.006,-coreW-0.001,field));',
+' skyCol+=hi*0.10;',
+' float mHole=smoothstep(-0.002,0.004,field);',
+' vec3 col=mix(skyCol,coreCol,mCore);',
+' col=mix(col,underCol,mHole);',
+' if(u_mode==0){',
+'  float handIn=smoothstep(0.45,0.65,u_open);',
+'  float drop=(1.0-smoothstep(0.5,1.0,u_open))*0.05;',
+'  vec2 handC=holeC+vec2(0.045,-0.165)+vec2(0.0,drop);',
+'  vec2 shUV=(p-handC-vec2(0.018,-0.022))/0.5+0.5;',
+'  float shA=0.0;',
+'  if(shUV.x>=0.0&&shUV.x<=1.0&&shUV.y>=0.0&&shUV.y<=1.0){shA=texture2D(u_hand,shUV).a;}',
+'  float sh=shA*(1.0-mHole)*0.42;',
+'  col*=1.0-sh;',
+'  vec2 huv=(p-handC)/0.5+0.5;',
+'  if(huv.x>=0.0&&huv.x<=1.0&&huv.y>=0.0&&huv.y<=1.0){',
+'   vec4 h=texture2D(u_hand,huv);',
+'   float wrist=1.0-smoothstep(0.0,0.5,max(0.0,huv.x+huv.y-1.0));',
+'   float hshade=mix(1.0,0.62,smoothstep(0.0,0.02,field));',
+'   float hA=h.a*wrist*handIn;',
+'   col=mix(col,h.rgb*hshade,hA);',
+'  }',
+' }',
+' col+=(hash21(gl_FragCoord.xy+fract(t)*100.0)-0.5)*0.018;',
+' gl_FragColor=vec4(col,1.0);',
+'}'
+].join('\n');
+
+function compile(gl,type,src){
+  var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('shader:',gl.getShaderInfoLog(s));return null;}
+  return s;
+}
+function loadImage(url){
+  return new Promise(function(res,rej){
+    var img=new Image();img.crossOrigin='anonymous';
+    img.onload=function(){res(img);};img.onerror=function(){rej(new Error('tex '+url));};
+    img.src=url;
+  });
+}
+function easeOutBack(t){var s=1.2;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2);}
+function easeOutCubic(t){return 1-Math.pow(1-t,3);}
+
+function TearCanvas(canvas,mode){
+  this.cv=canvas;this.mode=mode;
+  this.tears=[];this.lastTear=null;
+  this.live={x:0,y:0,on:0};
+  this.ptr={x:0,y:0,tx:0,ty:0};
+  this.open=0;this.split=0;this.visible=false;this.loaded=false;
+  this.openAt=null;this.splitAt=null;this.splitStarted=false;
+  this.t0=performance.now()/1000;
+  this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl=canvas.getContext('webgl',{antialias:false,alpha:false})||canvas.getContext('experimental-webgl');
+  if(!gl){canvas.style.display='none';return;}
+  this.gl=gl;
+  var vs=compile(gl,gl.VERTEX_SHADER,VS),fs=compile(gl,gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){canvas.style.display='none';return;}
+  var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){canvas.style.display='none';return;}
+  gl.useProgram(pr);this.pr=pr;
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'a_pos');
+  gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  this.U={};
+  ['u_res','u_time','u_open','u_split','u_mode','u_ptr','u_live','u_liveOn','u_tears','u_life','u_now','u_count','u_sky','u_under','u_hand'].forEach(function(n){this.U[n]=gl.getUniformLocation(pr,n);},this);
+  gl.uniform1i(this.U.u_sky,0);gl.uniform1i(this.U.u_under,1);gl.uniform1i(this.U.u_hand,2);
+  gl.uniform1i(this.U.u_mode,mode);
+  this.tearArr=new Float32Array(18*4);this.lifeArr=new Float32Array(18);
+  this.resize();
+  var self=this;
+  if(window.ResizeObserver){new ResizeObserver(function(){self.resize();}).observe(canvas);}
+  window.addEventListener('resize',function(){self.resize();});
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      self.visible=es[0].isIntersecting;
+      if(self.visible&&self.loaded&&self.mode===1&&!self.splitStarted){self.startSplit();}
+    },{threshold:0.05}).observe(canvas);
+  }else{this.visible=true;}
+  this.bindPointer();
+  this.loadTextures();
+  if(!this.reduced){
+    var loop=function(){requestAnimationFrame(loop);if(self.visible)self.draw();};
+    requestAnimationFrame(loop);
+  }
+}
+TearCanvas.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect();
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+  if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h;}
+  this.gl.viewport(0,0,w,h);
+  if(this.reduced&&this.loaded)this.draw();
+};
+TearCanvas.prototype.loadTextures=function(){
+  var self=this,gl=this.gl;
+  var jobs=[loadImage(SKY),loadImage(this.mode===0?PAINT:NIGHT)];
+  if(this.mode===0)jobs.push(loadImage(HAND));
+  Promise.all(jobs).then(function(imgs){
+    function tex(img,unit){
+      gl.activeTexture(gl.TEXTURE0+unit);
+      var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      return t;
+    }
+    tex(imgs[0],0);tex(imgs[1],1);
+    if(imgs[2])tex(imgs[2],2);
+    self.loaded=true;
+    if(self.reduced){self.open=1;self.split=1;self.draw();return;}
+    if(self.mode===0){self.openAt=performance.now()/1000-self.t0+0.35;}
+    else if(self.visible){self.startSplit();}
+  }).catch(function(err){console.warn(err);});
+};
+TearCanvas.prototype.startSplit=function(){
+  if(this.splitStarted)return;this.splitStarted=true;
+  this.splitAt=performance.now()/1000-this.t0;
+};
+TearCanvas.prototype.bindPointer=function(){
+  if(this.reduced)return;
+  var self=this,cv=this.cv;
+  function units(e){
+    var r=cv.getBoundingClientRect();
+    var aspect=r.width/r.height;
+    return {x:(e.clientX-r.left)/r.height-aspect/2, y:0.5-(e.clientY-r.top)/r.height,
+            nx:(e.clientX-r.left)/r.width-0.5, ny:0.5-(e.clientY-r.top)/r.height};
+  }
+  function nowS(){return performance.now()/1000-self.t0;}
+  cv.addEventListener('pointermove',function(e){
+    var u=units(e);
+    self.live.x=u.x;self.live.y=u.y;self.live.on=1;
+    self.ptr.tx=u.nx;self.ptr.ty=u.ny;
+    if(!self.lastTear||Math.hypot(u.x-self.lastTear.x,u.y-self.lastTear.y)>0.055){
+      self.addTear(u.x,u.y,0.085+Math.random()*0.03,self.mode===1?3.6:2.8);
+      self.lastTear={x:u.x,y:u.y};
+    }
+  });
+  cv.addEventListener('pointerdown',function(e){
+    var u=units(e);
+    self.live.x=u.x;self.live.y=u.y;self.live.on=1;
+    self.addTear(u.x,u.y,0.17,4.2);
+    self.lastTear={x:u.x,y:u.y};
+  });
+  cv.addEventListener('pointerenter',function(e){var u=units(e);self.live.x=u.x;self.live.y=u.y;self.live.on=1;});
+  cv.addEventListener('pointerleave',function(){self.live.on=0;});
+  cv.addEventListener('pointerup',function(){self.live.on=0;});
+};
+TearCanvas.prototype.addTear=function(x,y,r,life){
+  this.tears.push({x:x,y:y,r:r,start:performance.now()/1000-this.t0,life:life});
+  if(this.tears.length>18)this.tears.shift();
+};
+TearCanvas.prototype.draw=function(){
+  var gl=this.gl;if(!gl||!this.loaded)return;
+  var now=performance.now()/1000-this.t0;
+  if(this.openAt!==null){
+    var t=(now-this.openAt)/1.5;
+    if(t>=0){this.open=t>=1?1:Math.max(0,Math.min(1.06,easeOutBack(Math.min(t,1))));}
+  }
+  if(this.splitAt!==null){
+    var s=(now-this.splitAt)/1.4;
+    this.split=s>=1?1:easeOutCubic(Math.max(0,Math.min(s,1)));
+  }
+  this.ptr.x+=(this.ptr.tx-this.ptr.x)*0.06;
+  this.ptr.y+=(this.ptr.ty-this.ptr.y)*0.06;
+  this.tears=this.tears.filter(function(te){return now-te.start<te.life;});
+  var n=this.tears.length;
+  for(var i=0;i<18;i++){
+    if(i<n){var te=this.tears[i];
+      this.tearArr[i*4]=te.x;this.tearArr[i*4+1]=te.y;this.tearArr[i*4+2]=te.r;this.tearArr[i*4+3]=te.start;
+      this.lifeArr[i]=te.life;
+    }else{this.tearArr[i*4+2]=0;this.lifeArr[i]=1;}
+  }
+  gl.uniform2f(this.U.u_res,this.cv.width,this.cv.height);
+  gl.uniform1f(this.U.u_time,this.reduced?0:now);
+  gl.uniform1f(this.U.u_open,this.open);
+  gl.uniform1f(this.U.u_split,this.split);
+  gl.uniform2f(this.U.u_ptr,this.ptr.x,this.ptr.y);
+  gl.uniform2f(this.U.u_live,this.live.x,this.live.y);
+  gl.uniform1f(this.U.u_liveOn,this.live.on);
+  gl.uniform4fv(this.U.u_tears,this.tearArr);
+  gl.uniform1fv(this.U.u_life,this.lifeArr);
+  gl.uniform1f(this.U.u_now,now);
+  gl.uniform1i(this.U.u_count,n);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+};
+
+new TearCanvas(document.getElementById('hero-canvas'),0);
+new TearCanvas(document.getElementById('night-canvas'),1);
+
+/* hero hint fades on first pointer move */
+(function(){
+  var hint=document.getElementById('hero-hint');
+  var cv=document.getElementById('hero-canvas');
+  cv.addEventListener('pointermove',function(){hint.classList.add('gone');},{once:true});
+})();
+
+/* menu dropdown */
+(function(){
+  var btn=document.getElementById('menu-btn'),panel=document.getElementById('menu-panel');
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('click',function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+  panel.addEventListener('click',function(){panel.classList.remove('open');});
+})();
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+/* ================= feature tabs ================= */
+var ICONS={
+ 'target':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3.2"/><path d="M11 1v4M11 17v4M1 11h4M17 11h4" stroke-linecap="round"/></svg>',
+ 'user':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="7.5" r="3.5"/><path d="M3.5 19c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5" stroke-linecap="round"/></svg>',
+ 'gauge':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 14.5a7.5 7.5 0 1 1 15 0" stroke-linecap="round"/><path d="M11 14.5L15 8" stroke-linecap="round"/><circle cx="11" cy="14.5" r="1.4" fill="currentColor" stroke="none"/></svg>',
+ 'list':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h11M8 11h11M8 16h11" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>',
+ 'repeat':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.5 11a6.5 6.5 0 1 1-2-4.7" stroke-linecap="round"/><path d="M17.5 2.5v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'bell':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3a5.5 5.5 0 0 0-5.5 5.5c0 4-1.5 5.5-1.5 5.5h14s-1.5-1.5-1.5-5.5A5.5 5.5 0 0 0 11 3z" stroke-linejoin="round"/><path d="M9 17.5a2 2 0 0 0 4 0" stroke-linecap="round"/></svg>',
+ 'route':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="5" r="2.4"/><circle cx="17" cy="17" r="2.4"/><path d="M7.4 5H15a2 2 0 0 1 2 2v7.6" stroke-linecap="round"/></svg>',
+ 'handoff':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h13M12 6l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 3v16" stroke-linecap="round" opacity=".45"/></svg>',
+ 'trend':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5.5-6 4 3.5L19 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'grid':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="12" y="3" width="7" height="7"/><rect x="3" y="12" width="7" height="7"/><rect x="12" y="12" width="7" height="7"/></svg>',
+ 'medal':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="8.5" r="5"/><path d="M8.5 13L7 20l4-2.4L15 20l-1.5-7" stroke-linejoin="round"/></svg>',
+ 'users':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3.2"/><path d="M2.5 18.5c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke-linecap="round"/><circle cx="16.5" cy="9" r="2.4"/><path d="M15.5 13.7c2.3.3 3.8 1.9 4.3 4.3" stroke-linecap="round"/></svg>',
+ 'notion':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="16" height="16"/><path d="M7.5 16.5v-11l7 8.5v-8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'mail':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="17" height="13"/><path d="M3.5 6l7.5 5.5L18.5 6" stroke-linejoin="round"/></svg>',
+ 'calendar':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="16" height="15"/><path d="M3 9.5h16M8 2.5v4M14 2.5v4" stroke-linecap="round"/></svg>',
+ 'card':'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="17" height="13" rx="1"/><path d="M2.5 9h17M6 14.5h5" stroke-linecap="round"/></svg>'
+};
+var ICON_KEY={'Lead capture':'target','Enrichment':'user','Scoring':'gauge','Fresh lists':'list',
+ 'Sequences':'repeat','Reminders':'bell','Routing':'route','Hand-offs':'handoff',
+ 'Forecasts':'trend','Dashboards':'grid','Win rates':'medal','Cohorts':'users',
+ 'Notion CRM':'notion','Inbox':'mail','Calendar':'calendar','Billing':'card'};
+
+var TABS=[
+ {heading:'Find leads without the grind',
+  para:'Lead capture, enrichment and scoring find the people already looking for what you do — and rank them so you chase only the ones worth your time.',
+  items:[['Lead capture','Find people already looking for what you do.'],
+         ['Enrichment','Turn a name into a real profile.'],
+         ['Scoring','Rank every lead by how hot it is.'],
+         ['Fresh lists','A new lead list every week.']],
+  tag:'New leads',bars:[14,56,74,100,74,56,56],hot:2,line:60},
+ {heading:'Automate the busywork away',
+  para:'Sequences, reminders and hand-offs run on their own, so you spend the day talking to customers.',
+  items:[['Sequences','Outreach that sends itself on schedule.'],
+         ['Reminders','Never miss a follow-up again.'],
+         ['Routing','The right lead reaches the right reply.'],
+         ['Hand-offs','Warm leads move to you automatically.']],
+  tag:'Hours saved',bars:[40,48,62,70,96,30,22],hot:4,line:38},
+ {heading:'See the whole pipeline clearly',
+  para:'Live dashboards show where every deal stands and which ones need attention before the week is out.',
+  items:[['Forecasts','Know what the pipeline will close.'],
+         ['Dashboards','Every deal, live in one view.'],
+         ['Win rates','See what actually converts.'],
+         ['Cohorts','Compare weeks, channels and offers.']],
+  tag:'Pipeline',bars:[30,44,58,88,72,90,64],hot:3,line:50},
+ {heading:'Plug into the tools you use',
+  para:'Notion, inbox and calendar connect in a click and stay in sync without a single spreadsheet.',
+  items:[['Notion CRM','Leads, deals and invoices in one base.'],
+         ['Inbox','Outreach and replies stay in sync.'],
+         ['Calendar','Calls booked without the back-and-forth.'],
+         ['Billing','Proposals turn into invoices in a click.']],
+  tag:'Syncs',bars:[52,92,66,60,78,36,44],hot:1,line:30}
+];
+
+var tabbar=document.getElementById('tabbar');
+var tabBtns=Array.prototype.slice.call(tabbar.querySelectorAll('.tab'));
+var slab=document.getElementById('slab');
+var prog=document.getElementById('prog');
+var progFill=document.getElementById('prog-fill');
+var headEl=document.getElementById('feat-head');
+var paraEl=document.getElementById('feat-para');
+var itemEls=Array.prototype.slice.call(document.querySelectorAll('#feat-items .fitem'));
+var barEls=Array.prototype.slice.call(document.querySelectorAll('#bars .bar'));
+var guideEl=document.getElementById('guide');
+var tagEl=document.getElementById('chart-tag');
+var active=0,timer=null,autoStop=false,paused=false,remaining=4200;
+
+document.querySelectorAll('.fic').forEach(function(el){
+  el.innerHTML=ICONS[el.getAttribute('data-icon')]||'';
+});
+
+function placeChrome(){
+  var b=tabBtns[active];
+  slab.style.left=b.offsetLeft+'px';slab.style.width=b.offsetWidth+'px';
+  prog.style.left=b.offsetLeft+'px';prog.style.width=b.offsetWidth+'px';
+}
+function startProgress(dur){
+  prog.style.display='block';
+  progFill.style.transition='none';progFill.style.width='0%';
+  void progFill.offsetWidth;
+  progFill.style.transition='width '+dur+'ms linear';
+  progFill.style.width='100%';
+  remaining=dur;
+}
+function schedule(dur){
+  clearTimeout(timer);
+  timer=setTimeout(function(){activate((active+1)%TABS.length,false);},dur);
+}
+function updateItems(tab){
+  tab.items.forEach(function(it,i){
+    var el=itemEls[i];if(!el)return;
+    el.querySelector('.fic').innerHTML=ICONS[ICON_KEY[it[0]]]||'';
+    el.querySelector('h4').textContent=it[0];
+    el.querySelector('p').textContent=it[1];
+  });
+}
+function updateChart(tab){
+  tagEl.textContent=tab.tag;
+  guideEl.style.bottom=tab.line+'%';
+  tab.bars.forEach(function(h,i){
+    setTimeout(function(){
+      barEls[i].style.height=h+'%';
+      barEls[i].classList.toggle('hot',i===tab.hot);
+    },i*45);
+  });
+}
+function activate(i,manual){
+  active=i;
+  tabBtns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+  placeChrome();
+  headEl.classList.add('out');paraEl.classList.add('out');
+  setTimeout(function(){
+    headEl.textContent=TABS[i].heading;
+    paraEl.textContent=TABS[i].para;
+    updateItems(TABS[i]);updateChart(TABS[i]);
+    headEl.classList.remove('out');paraEl.classList.remove('out');
+  },280);
+  if(manual){
+    autoStop=true;clearTimeout(timer);prog.style.display='none';
+  }else if(!autoStop){
+    startProgress(4200);schedule(4200);
+  }
+}
+tabBtns.forEach(function(b,i){
+  b.addEventListener('click',function(){activate(i,true);});
+});
+tabbar.addEventListener('mouseenter',function(){
+  if(autoStop||paused)return;paused=true;clearTimeout(timer);
+  var w=parseFloat(getComputedStyle(progFill).width);
+  var total=prog.offsetWidth||1;
+  remaining=Math.max(0,4200*(1-w/total));
+  progFill.style.transition='none';progFill.style.width=w+'px';
+});
+tabbar.addEventListener('mouseleave',function(){
+  if(autoStop||!paused)return;paused=false;
+  progFill.style.transition='width '+remaining+'ms linear';
+  progFill.style.width='100%';
+  schedule(remaining);
+});
+window.addEventListener('resize',placeChrome);
+placeChrome();
+updateChart(TABS[0]);
+startProgress(4200);schedule(4200);
+
+/* ================= logo strip: three copies for the endless scroll ================= */
+(function(){
+  var track=document.getElementById('logo-track');
+  track.innerHTML+=track.innerHTML+track.innerHTML;
+})();
+
+/* ================= scroll reveals + line reveals ================= */
+(function(){
+  var els=document.querySelectorAll('.rv,.reveal-lines');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('in');});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+/* ================= features parallax (image + chart card) ================= */
+(function(){
+  var card=document.getElementById('img-card');
+  var bg=document.getElementById('img-bg');
+  var chart=document.getElementById('chart');
+  if(!card||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var raf=null;
+  card.addEventListener('pointermove',function(e){
+    if(raf)return;
+    raf=requestAnimationFrame(function(){
+      raf=null;
+      var r=card.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/r.width-0.5;
+      var ny=(e.clientY-r.top)/r.height-0.5;
+      bg.style.transform='translate('+(-nx*10)+'px,'+(-ny*10)+'px)';
+      chart.style.transform='translate('+(nx*14)+'px,'+(ny*14)+'px) rotateY('+(nx*4)+'deg) rotateX('+(-ny*4)+'deg)';
+    });
+  });
+  card.addEventListener('pointerleave',function(){
+    bg.style.transform='';chart.style.transform='';
+  });
+})();
+})();
+</script>
 </body>
 </html>
