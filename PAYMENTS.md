@@ -137,7 +137,7 @@ https://developers.kashier.io — **Payment Sessions v3**
 | `KASHIER_MERCHANT_ID` | **Yes, for Kashier sales** | `MID-...` |
 | `KASHIER_API_KEY` | **Yes, for Kashier sales** | Payment API key (also verifies webhooks) |
 | `KASHIER_SECRET_KEY` | **Yes, for Kashier sales** | Secret key (the `Authorization` header) |
-| `KASHIER_AMOUNT` | **Yes, for Kashier sales** | e.g. `2400.00` — amount string, EGP |
+| `KASHIER_AMOUNT` | Optional — defaults to `2400.00` | e.g. `2400.00` — amount string, EGP | The checkout and the webhook both default to `2400.00` (the ~$49 launch price) when this is unset, so Kashier sales work as soon as the three keys above are set. Set the var to change the price. Safe by default: `KASHIER_ENVIRONMENT` defaults to `test_mode`, so no real money moves until `live_mode` is set. |
 | `KASHIER_CURRENCY` | Recommended | `EGP` (sessions also accept USD, GBP, EUR) |
 | `KASHIER_ENVIRONMENT` | Yes, to go live | `live_mode` (default `test_mode`) |
 
@@ -207,7 +207,11 @@ fulfilled manually from the Dodo/Kashier dashboards.
   `DODO_ENVIRONMENT=live_mode`.
 - **Add Kashier second** — for Egyptian buyers who prefer EGP/local cards.
   Minimum: `KASHIER_MERCHANT_ID` + `KASHIER_API_KEY` +
-  `KASHIER_SECRET_KEY` + `KASHIER_AMOUNT`.
+  `KASHIER_SECRET_KEY` (the amount defaults to `2400.00` EGP unless
+  `KASHIER_AMOUNT` is set). **Legacy note:** the old signed-URL hosted
+  checkout (`checkout.kashier.io` + HMAC-SHA256 hash) is NOT used — it is
+  not in Kashier's current docs. The implemented path is Payment Sessions
+  v3, verified against https://developers.kashier.io on Dec 8, 2026.
 
 ## Go-live test procedure (do this before announcing sales)
 

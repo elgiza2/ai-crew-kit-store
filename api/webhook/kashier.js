@@ -86,7 +86,10 @@ export default async function handler(req, res) {
   }
   if (data.status !== 'SUCCESS') return res.status(200).json({ ok: true, verified: true, ignored: true, status: data.status });
 
-  const expectedAmount = Number(process.env.KASHIER_AMOUNT);
+  // Same default as api/checkout.js — the amount the checkout charges when
+  // KASHIER_AMOUNT is unset. Keep the two in sync or a real payment will
+  // fail this check and never be stored.
+  const expectedAmount = Number(process.env.KASHIER_AMOUNT || '2400.00');
   const expectedCurrency = process.env.KASHIER_CURRENCY || 'EGP';
   if (Number(data.amount) !== expectedAmount || data.currency !== expectedCurrency) {
     console.warn('Kashier webhook amount/currency mismatch', data.amount, data.currency, 'expected', expectedAmount, expectedCurrency);
