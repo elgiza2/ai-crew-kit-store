@@ -1,0 +1,129 @@
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1d1d1d;
+  --text: #f5f5f5;
+  --muted: #a8a8a8;
+  --border: #2a2a2a;
+  --accent: #7c5cff;
+  --accent-2: #00d4ff;
+  --green: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Nav */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem; max-width: 1024px; margin: 0 auto;
+}
+.logo { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+.nav nav { display: flex; gap: 1.1rem; align-items: center; }
+.nav nav a { color: var(--muted); font-size: .95rem; }
+.nav nav a:hover { color: var(--text); text-decoration: none; }
+
+/* Buttons */
+.btn {
+  display: inline-block; border: none; cursor: pointer;
+  padding: .8rem 1.5rem; border-radius: 999px;
+  font-size: 1rem; font-weight: 700; text-align: center;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.btn:hover { transform: translateY(-1px); text-decoration: none; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-small { padding: .5rem 1rem; font-size: .9rem; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-block { width: 100%; padding: 1rem; font-size: 1.1rem; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+/* Hero */
+.hero { text-align: center; padding: 4.5rem 1.25rem 3.5rem; max-width: 820px; margin: 0 auto; }
+.eyebrow { color: var(--muted); font-size: .9rem; letter-spacing: .04em; margin-bottom: 1.25rem; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em; }
+.hero h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .sub { font-size: 1.2rem; color: var(--muted); margin: 1.25rem auto 2rem; max-width: 640px; }
+.cta-row { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.trust { margin-top: 1.1rem; font-size: .88rem; color: var(--muted); }
+
+/* Sections */
+.section { max-width: 1024px; margin: 0 auto; padding: 3rem 1.25rem; }
+.section h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: .5rem; }
+.section-sub { color: var(--muted); margin-bottom: 2rem; max-width: 640px; }
+
+/* Grid cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+.card .icon { font-size: 1.8rem; margin-bottom: .75rem; }
+.card h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+.card p { color: var(--muted); font-size: .96rem; }
+
+/* Steps */
+.how ol.steps { list-style: none; counter-reset: step; display: grid; gap: .75rem; }
+.how ol.steps li {
+  counter-increment: step; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem 1.25rem 1rem 3.5rem; position: relative; color: var(--muted);
+}
+.how ol.steps li::before {
+  content: counter(step); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.how ol.steps li strong { color: var(--text); }
+
+/* Pricing */
+.price-card {
+  background: var(--surface); border: 1px solid var(--accent);
+  border-radius: 20px; padding: 2rem; max-width: 560px; margin: 0 auto; text-align: center;
+}
+.price-name { font-weight: 700; font-size: 1.1rem; }
+.price { font-size: 4rem; font-weight: 900; line-height: 1.1; }
+.price .currency { font-size: 2rem; vertical-align: top; }
+.price-note { color: var(--muted); margin-bottom: 1.5rem; }
+.launch-badge {
+  display: inline-block; background: var(--surface-2); border: 1px solid var(--accent);
+  border-radius: 999px; padding: .45rem 1rem; font-size: .92rem; font-weight: 700; margin-bottom: 1.5rem;
+}
+.includes { list-style: none; text-align: left; margin: 0 auto 1.5rem; max-width: 420px; display: grid; gap: .5rem; }
+.includes li { color: var(--text); }
+.guarantee { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
+.secure { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+.checkout-msg { margin-top: 1rem; padding: .8rem; border-radius: 10px; background: var(--surface-2); font-size: .95rem; }
+.checkout-msg a { font-weight: 700; }
+
+/* Lead form */
+.lead { text-align: center; }
+.lead .section-sub { margin-left: auto; margin-right: auto; }
+.lead-form { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; max-width: 640px; margin: 0 auto; }
+.lead-form input {
+  flex: 1 1 180px; padding: .85rem 1rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem;
+}
+.lead-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.lead-msg { margin-top: 1rem; font-size: 1rem; color: var(--green); font-weight: 600; }
+
+/* FAQ */
+.faq { display: grid; gap: .75rem; max-width: 760px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.02rem; }
+.faq details p { color: var(--muted); margin-top: .6rem; }
+
+/* Footer */
+footer { text-align: center; padding: 2.5rem 1.25rem 3rem; border-top: 1px solid var(--border); color: var(--muted); }
+footer p { margin-bottom: .3rem; }
+footer .copy { font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .nav nav a:not(.btn-small) { display: none; }
+  .hero { padding-top: 3rem; }
+  .price-card { padding: 1.5rem 1.25rem; }
+}

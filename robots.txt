@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-lead-machine-store.vercel.app/sitemap.xml
