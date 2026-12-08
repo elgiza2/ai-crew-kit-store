@@ -1,6 +1,9 @@
-// AI Crew Kit — storefront logic
+// AI Lead Machine — storefront logic
 // Email capture: saves locally, then tries POST /api/lead (graceful fallback).
-// Buy: calls POST /api/checkout, which returns a checkout URL when payments
+// NOTE: no delivery email is wired yet — the form only records the lead, it
+// does not send the free pack by itself. See PAYMENTS.md.
+// Buy: calls POST /api/checkout (provider "dodo" by default, or the button's
+// data-provider, e.g. "kashier"), which returns a checkout URL when payments
 // are configured, or a waitlist message when they are not yet.
 
 (function () {
@@ -39,7 +42,7 @@
         console.info('Lead saved locally; /api/lead not reachable yet.', err);
       }
       leadForm.reset();
-      showLead('You\'re in! Check your inbox for the free starter pack. 👻');
+      showLead('You\'re in! Thanks — we\'ll be in touch soon. 👻');
     });
   }
 
@@ -56,11 +59,12 @@
       btn.disabled = true;
       var original = btn.textContent;
       btn.textContent = 'Opening secure checkout…';
+      var provider = btn.getAttribute('data-provider') || 'dodo';
       try {
-        var res = await fetch('/api/checkout', {
+        var res = await fetch('/api/checkout?provider=' + encodeURIComponent(provider), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product: 'ai-crew-kit' })
+          body: JSON.stringify({ product: 'ai-lead-machine', provider: provider })
         });
         var data = await res.json().catch(function () { return {}; });
         if (data.checkout_url) {

@@ -6,8 +6,36 @@ below is configuration that happens in the Dodo / Kashier dashboards and in
 Vercel environment variables.
 
 Product: **AI Lead Machine for Freelancers** — one-time digital product.
-Price: **$49 USD** (launch price **$29** for the first 100 buyers).
+Price: **$49 USD** (launch price **$29** for the first 100 buyers, via a $20-off
+Dodo discount code — see below).
 No shipping, no subscription, 14-day refund.
+
+**Status Dec 8, 2026:** the store is live at
+https://ai-crew-kit-store.vercel.app, the checkout code for both providers is
+written and verified against the vendors' current docs, and the webhook
+endpoints exist. **Zero env vars are set in Vercel yet** — the Buy button
+honestly shows the waitlist until keys are added. No fake checkout is ever shown.
+
+---
+
+## Bugs fixed Dec 8, 2026 (before going live with payments)
+
+1. **Buy button sent the wrong product id** — `app.js` posted
+   `{ product: 'ai-crew-kit' }` (the old name) while `api/checkout.js`
+   requires `'ai-lead-machine'`, so every click would have returned
+   `400 Unknown product` even after keys were set. Fixed: the button now
+   posts `'ai-lead-machine'` and passes its `data-provider`.
+2. **Launch price was not wired** — the FAQ promised "$29 automatically"
+   but the code never applied any discount. Fixed: `api/checkout.js` now
+   passes `discount_codes: [DODO_DISCOUNT_CODE]` to Dodo when that env var
+   is set. Create a $20-off code in the Dodo dashboard and set the var.
+3. **Kashier had no code at all** — only notes. Fixed: `api/checkout.js`
+   now has a real Kashier path using the current **Payment Sessions v3**
+   API (see below). The old signed-URL hash formula in earlier notes was
+   legacy — do NOT use it.
+4. **No webhooks existed** — a paid order would never have been recorded.
+   Fixed: `api/webhook/dodo.js` and `api/webhook/kashier.js` now exist
+   (fail-closed: unverified events are never stored).
 
 ---
 
@@ -16,140 +44,177 @@ No shipping, no subscription, 14-day refund.
 Dodo Payments is a merchant of record: it handles tax/VAT and compliance, and
 pays out to the seller. Best for selling a $49 digital product worldwide.
 
-Docs: https://docs.dodopayments.com (API reference: `/api-reference/checkout-sessions/create`)
+Docs verified Dec 8, 2026:
+https://docs.dodopayments.com/api-reference/checkout-sessions/create
 
 ### Setup (dashboard, ~10 minutes)
 
 1. Create an account at https://dodopayments.com and finish merchant onboarding.
 2. Create the product in the dashboard: name "AI Lead Machine for Freelancers",
    type one-time, price $49 USD. Note the product id (`pdt_...`).
-3. For the launch price, create a discount code or a second $29 product variant
-   for the first 100 buyers (simplest: a 100-use discount code worth $20 off).
+3. Create a discount code worth $20 off (100 uses) for the launch price.
+   The buyer never sees or types it — the server applies it automatically.
 4. In the dashboard, create an API key. Test keys start with `dodo_test_`,
    live keys with `dodo_live_`. **Test first, switch to live only when ready
    to take real money.**
+5. Dashboard → Developer → Webhooks: add endpoint
+   `https://ai-crew-kit-store.vercel.app/api/webhook/dodo`, subscribe to
+   `payment.succeeded`, copy the signing secret (`whsec_...`). Test and live
+   have separate endpoints/secrets — use the one matching the mode.
 
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
-| Variable | Value | Notes |
-|---|---|---|
-| `DODO_API_KEY` | `dodo_live_...` (or `dodo_test_...` while testing) | Secret. Server-side only, never in the browser. |
-| `DODO_PRODUCT_ID` | `pdt_...` | From the Dodo dashboard product page. |
-| `DODO_ENVIRONMENT` | `live_mode` or `test_mode` | Default `test_mode`. |
-| `SITE_URL` | `https://ai-lead-machine-store.vercel.app` | Used for `return_url` / `cancel_url`. |
+| Variable | Required? | Value | Notes |
+|---|---|---|---|
+| `DODO_API_KEY` | **Yes, for Dodo sales** | `dodo_live_...` (or `dodo_test_...` while testing) | Secret. Server-side only. |
+| `DODO_PRODUCT_ID` | **Yes, for Dodo sales** | `pdt_...` | From the Dodo dashboard product page. |
+| `DODO_ENVIRONMENT` | Yes, to go live | `live_mode` (default `test_mode`) | Must match the key: test key → test host, live key → live host. |
+| `DODO_DISCOUNT_CODE` | For the $29 launch | e.g. `LAUNCH29` | $20-off code, 100 uses. Without it buyers pay $49. |
+| `DODO_WEBHOOK_SECRET` | For auto order recording | `whsec_...` | Without it, orders are NOT auto-recorded — fulfil manually from the Dodo dashboard. |
+| `SITE_URL` | Recommended | `https://ai-crew-kit-store.vercel.app` | Used for `return_url` / `cancel_url`. The code defaults to this URL if unset. |
 
-### Checkout flow (already implemented in `api/checkout.js`)
+### Checkout flow (implemented in `api/checkout.js`)
 
-1. Buyer clicks **Buy now** → browser `POST /api/checkout` with `{ product: "ai-lead-machine" }`.
+1. Buyer clicks **Buy now** → browser `POST /api/checkout` with
+   `{ product: "ai-lead-machine" }`.
 2. The function calls `POST https://live.dodopayments.com/checkouts`
    (or `https://test.dodopayments.com/checkouts` in test mode) with header
-   `Authorization: Bearer <DODO_API_KEY>` and body:
-   ```json
-   {
-     "product_cart": [{ "product_id": "<DODO_PRODUCT_ID>", "quantity": 1 }],
-     "customer": { "email": "buyer@example.com" },
-     "return_url": "https://ai-lead-machine-store.vercel.app/success.html",
-     "cancel_url": "https://ai-lead-machine-store.vercel.app/#pricing"
-   }
-   ```
-3. Dodo returns `{ "session_id": "...", "checkout_url": "https://checkout.dodopayments.com/..." }`.
-   The buyer is redirected to that hosted checkout page.
-4. After payment Dodo redirects the buyer to `return_url` with `payment_id`,
-   `status` and `email` appended. **The redirect is a UI hint only — never
-   proof of payment.**
+   `Authorization: Bearer <DODO_API_KEY>` and body `product_cart`,
+   `customer.email`, `return_url`, `cancel_url`, and `discount_codes` when set.
+3. Dodo returns `{ session_id, checkout_url }`. The buyer is redirected to
+   that hosted checkout page.
+4. After payment Dodo redirects the buyer to `return_url` with payment
+   details appended. **The redirect is a UI hint only — never proof of
+   payment.** Only the webhook (below) marks an order paid.
 
-### Webhook for delivery (to build next)
+### Webhook (implemented in `api/webhook/dodo.js`)
 
-1. In the Dodo dashboard, register a webhook endpoint:
-   `https://ai-lead-machine-store.vercel.app/api/webhook/dodo`.
-2. Dodo sends Standard Webhooks (signed `webhook-id` / `webhook-timestamp` /
-   `webhook-signature` headers). Verify the signature with the webhook secret
-   before trusting the event.
-3. On `payment.succeeded`, insert a row into Supabase `store_orders`
-   (email, product `ai-lead-machine`, amount_cents `4900` or `2900`,
-   currency `USD`, payment_provider `dodo`, payment_id, status `paid`)
-   and email the buyer the download link. Only the webhook grants access —
-   never the browser redirect.
-4. Refunds: `POST /payments/{payment_id}/refunds` (or from the dashboard)
-   within the 14-day guarantee window; mark the order `refunded` in Supabase.
+- Verifies the Standard Webhooks signature (`webhook-id` /
+  `webhook-timestamp` / `webhook-signature`, signed content
+  `{id}.{timestamp}.{raw body}`, HMAC-SHA256, base64, 5-minute window).
+  **Raw-body warning:** the signature covers the exact bytes Dodo sent —
+  the handler reads the raw stream first for this reason.
+- Independently confirms via `GET /payments/{payment_id}` (Dodo API) that
+  `status === 'succeeded'` and `total_amount` is 4900 or 2900 USD.
+  Only `succeeded` counts — `processing` is NOT paid.
+- Inserts into Supabase `store_orders` (idempotent on
+  `payment_provider` + `payment_id`; a retry returns 409).
+- If neither verification can run, the event is acknowledged but NOT stored.
 
 ### No-code fallback
 
-If no code is wanted at all, a static payment link works with zero backend:
+Static payment link with zero backend:
 `https://checkout.dodopayments.com/buy/{product_id}`
 (test mode: `https://test.checkout.dodopayments.com/buy/{product_id}`).
-The Buy button can point straight at it — but then there is no automatic
-order record or delivery email; orders must be fulfilled manually from the
+No automatic order record or delivery email — fulfil manually from the
 Dodo dashboard.
 
 ---
 
-## Option B — Kashier (best for Egyptian buyers paying in EGP / by card)
+## Option B — Kashier (best for Egyptian buyers paying by card / wallet)
 
-Kashier is an Egyptian payment gateway (cards, wallets, installments, valU).
-Best for buyers in Egypt who want to pay in EGP or with local cards.
-Docs: https://developers.kashier.io (full docs at `/llms-full.txt`).
+Kashier is an Egyptian payment gateway. Best for buyers in Egypt who want to
+pay with local cards or wallets.
+
+Docs verified Dec 8, 2026:
+https://developers.kashier.io — **Payment Sessions v3**
+(`POST /v3/payment/sessions`, `/docs/accept-payments/payment-sessions`).
 
 ### Setup (dashboard)
 
 1. Create a merchant account at https://kashier.io and finish KYC.
-2. From the dashboard, copy three values:
+2. From the dashboard → Integrations, copy:
    - Merchant ID (`MID-...`)
-   - Payment API key (signs the checkout URL; verifies webhook/redirect signatures)
-   - Secret key (server API calls: order lookup, refunds, voids)
+   - Payment API key (used for creating sessions AND for webhook signatures)
+   - Secret key (used as the `Authorization` header for API calls)
+   Test and live have different keys — use the matching set.
+3. Decide the EGP price for the product and note it exactly (e.g. `2400.00`).
 
 ### Environment variables
 
-| Variable | Value |
-|---|---|
-| `KASHIER_MERCHANT_ID` | `MID-...` |
-| `KASHIER_API_KEY` | Payment API key |
-| `KASHIER_SECRET_KEY` | Secret key (server-only) |
+| Variable | Required? | Value |
+|---|---|---|
+| `KASHIER_MERCHANT_ID` | **Yes, for Kashier sales** | `MID-...` |
+| `KASHIER_API_KEY` | **Yes, for Kashier sales** | Payment API key (also verifies webhooks) |
+| `KASHIER_SECRET_KEY` | **Yes, for Kashier sales** | Secret key (the `Authorization` header) |
+| `KASHIER_AMOUNT` | **Yes, for Kashier sales** | e.g. `2400.00` — amount string, EGP |
+| `KASHIER_CURRENCY` | Recommended | `EGP` (sessions also accept USD, GBP, EUR) |
+| `KASHIER_ENVIRONMENT` | Yes, to go live | `live_mode` (default `test_mode`) |
 
-### Checkout flow (hosted payment page, signed URL)
+### Checkout flow (implemented in `api/checkout.js`, provider `kashier`)
 
-1. Server builds a signed checkout URL to `https://checkout.kashier.io/`:
-   ```
-   hash = HMAC-SHA256(apiKey, "/?payment=" + merchantId + "." + orderId + "." + amount + "." + currency)
-   ```
-   The **same amount string** must go into the hash and the URL, or the
-   hosted page fails with "invalid hash" when the buyer presses Pay.
-   `orderId` is your own reference (unique per attempt, e.g. `alm_1001`).
-2. Buyer pays by card on Kashier's hosted page (Arabic by default, brandable).
-3. Kashier POSTs the result to your `serverWebhook` URL with the signature in
-   the `x-kashier-signature` header (HMAC-SHA256 with the Payment API key).
-   Verify it, then mark the order paid in Supabase and send the download link.
-4. Buyer is redirected back to `merchantRedirect` (the thank-you page) —
-   again, the redirect is UX only; the webhook is the source of truth.
-5. Refunds: `PUT /v3/orders/{kashierOrderId}` with action `REFUND`;
-   same-day void: action `VOID`. Needs the secret key.
+1. Buyer clicks **Pay with Kashier** → browser
+   `POST /api/checkout?provider=kashier` with `{ product: "ai-lead-machine" }`.
+2. The function calls `POST https://test-api.kashier.io/v3/payment/sessions`
+   (live: `https://api.kashier.io/v3/payment/sessions`) with headers
+   `Authorization: <secret key>` and `api-key: <api key>`, body: `amount`
+   (string), `currency`, `order` (unique `alm_...` ref), `merchantId`,
+   `merchantRedirect` (thank-you page), `serverWebhook`
+   (`https://ai-crew-kit-store.vercel.app/api/webhook/kashier`),
+   `display: "en"`, `type: "one-time"`.
+3. Kashier returns `{ sessionUrl, sessionId }`. The buyer is redirected to
+   `sessionUrl` to pay.
+4. Kashier POSTs the result to `serverWebhook`. **The redirect is a UI hint
+   only — never proof of payment.** Only the webhook (below) marks an order paid.
 
-### Price in EGP
+### Webhook (implemented in `api/webhook/kashier.js`)
 
-Kashier charges in EGP (or USD if the MID supports it). If selling in EGP,
-price the product at the EGP equivalent of $49 at launch (e.g. ~2,400 EGP —
-set the exact figure in the dashboard when going live) and store
-`amount_cents` + `currency: "EGP"` in `store_orders`.
+- Verifies `x-kashier-signature`: sort `data.signatureKeys` alphabetically,
+  build `key=encodeURIComponent(value)` pairs joined with `&`, HMAC-SHA256
+  with the **Payment API Key**, compare hex case-insensitively.
+  (Works on the parsed JSON body — no raw body needed.)
+- Acts only on fields listed in `signatureKeys`, only on `status: SUCCESS`,
+  and only when `amount` + `currency` match `KASHIER_AMOUNT` /
+  `KASHIER_CURRENCY`.
+- Inserts into Supabase `store_orders` (idempotent on
+  `payment_provider` + `transactionId`; a retry returns 409).
+- If the webhook carries no customer email, the order is NOT stored —
+  fulfil manually from the Kashier dashboard.
 
 ---
 
+## Shared: order storage (Supabase)
+
+Both webhooks write to `store_orders` — but only if Supabase is configured
+**and** the migration has been run:
+
+| Variable | Required? | Value |
+|---|---|---|
+| `SUPABASE_URL` | For auto order/lead storage | Supabase project URL |
+| `SUPABASE_SERVICE_KEY` | For auto order/lead storage | Service-role key (server-only, never in the browser) |
+
+Migration: `supabase/migrations/001_store.sql` — creates `store_leads` and
+`store_orders` with RLS. **It has NOT been run against any database yet.**
+Run it in a Supabase project for the store (do NOT run it against the live
+Ceyo production database). Until it is run and the vars are set, leads are
+kept only in the visitor's browser (`localStorage`) and orders must be
+fulfilled manually from the Dodo/Kashier dashboards.
+
+## Still NOT wired (do not promise it to buyers)
+
+- **Download delivery email.** No email provider is connected yet. After a
+  verified payment, the buyer must currently be sent the files manually
+  (or from the Dodo/Kashier dashboard). Wiring Resend/SendGrid is the next
+  step after the first test payment — it needs its own API key.
+- **Free starter-pack email.** The lead form records the lead (Supabase when
+  configured, otherwise browser-local only). It does not send anything by
+  itself. The form copy no longer promises an inbox delivery.
+
 ## Which to use?
 
-- **Dodo first** — one integration, worldwide buyers, tax handled, and the
-  checkout function is already written. Use it for the global launch.
+- **Dodo first** — one integration, worldwide buyers, tax handled.
+  Minimum to take real money: `DODO_API_KEY` + `DODO_PRODUCT_ID` +
+  `DODO_ENVIRONMENT=live_mode`.
 - **Add Kashier second** — for Egyptian buyers who prefer EGP/local cards.
-  It is a second checkout path (`/api/checkout?provider=kashier`), not a
-  replacement.
+  Minimum: `KASHIER_MERCHANT_ID` + `KASHIER_API_KEY` +
+  `KASHIER_SECRET_KEY` + `KASHIER_AMOUNT`.
 
-## What Hamza still needs to do (nothing else)
+## Go-live test procedure (do this before announcing sales)
 
-1. Create a Dodo Payments account + product, paste `DODO_API_KEY` and
-   `DODO_PRODUCT_ID` into Vercel env vars (and flip `DODO_ENVIRONMENT` to
-   `live_mode` when ready). **Or** create a Kashier merchant account and paste
-   `KASHIER_MERCHANT_ID` / `KASHIER_API_KEY` / `KASHIER_SECRET_KEY`.
-2. (Optional, one tap each) Connect Shopify or Gumroad — see
-   `shopify-product.json` and `gumroad-draft.md` in the repo root.
-3. Do a $1 test purchase in test mode, then switch to live.
-
-Until keys are set, the Buy button honestly shows "checkout not configured
-yet — join the waitlist" and no fake checkout is ever shown.
+1. Set the **test** keys, keep `*_ENVIRONMENT=test_mode`.
+2. Buy once with a test card. Confirm: checkout opens, payment succeeds,
+   webhook returns 200, `store_orders` gets one `paid` row, no duplicate on retry.
+3. Switch the keys to **live** and set `*_ENVIRONMENT=live_mode`. Redeploy
+   (Vercel redeploys automatically on push; env changes need a redeploy too).
+4. Buy once for real ($29 launch / $49), refund it inside 14 days if it was
+   only a test, and confirm the order row and the manual delivery email.

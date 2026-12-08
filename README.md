@@ -28,12 +28,16 @@ supabase/migrations/001_store.sql   store_leads + store_orders, RLS on
 
 ## Deploy
 
-Vercel project root: `site/` (static + serverless functions). No build step.
+Vercel project: `ai-crew-kit-store` (team elgizanewio-8265), linked to
+`elgiza2/ai-crew-kit-store` on GitHub, production branch `main`.
+Live site: https://ai-crew-kit-store.vercel.app
+No build step. Pushes to `main` auto-deploy.
 
-## Env vars (Vercel)
+## Env vars (Vercel) — none are set yet (Dec 8, 2026)
 
-- `DODO_API_KEY`, `DODO_PRODUCT_ID`, `DODO_ENVIRONMENT` (test_mode/live_mode), `SITE_URL`
-- `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (for /api/lead)
-- Kashier (later): `KASHIER_MERCHANT_ID`, `KASHIER_API_KEY`, `KASHIER_SECRET_KEY`
+- Dodo: `DODO_API_KEY`, `DODO_PRODUCT_ID`, `DODO_ENVIRONMENT` (test_mode/live_mode), `DODO_DISCOUNT_CODE` (launch $29), `DODO_WEBHOOK_SECRET`
+- Kashier: `KASHIER_MERCHANT_ID`, `KASHIER_API_KEY`, `KASHIER_SECRET_KEY`, `KASHIER_AMOUNT`, `KASHIER_CURRENCY`, `KASHIER_ENVIRONMENT`
+- Shared: `SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (for /api/lead + webhooks)
+- Supabase migration `supabase/migrations/001_store.sql` has NOT been run anywhere yet.
 
 See `site/PAYMENTS.md` for the full integration notes. No secrets in this repo.
