@@ -123,7 +123,9 @@ async function kashierCheckout(body) {
       description: `${PRODUCT.name} — one-time digital product`,
       expireAt,
       maxFailureAttempts: 3,
-      customer: body.email ? { email: body.email } : undefined,
+      customer: { email: body.email }, // required by Kashier v3 — the
+      // handler rejects the request before this point when no valid email
+      // was sent, so this is never undefined.
       metaData: { product: PRODUCT.id },
     }),
   });
@@ -151,6 +153,16 @@ export default async function handler(req, res) {
   if (body.product && body.product !== PRODUCT.id) {
     return res.status(400).json({ error: 'Unknown product' });
   }
+
+  // A real customer email is REQUIRED: Kashier v3 rejects the session with
+  // 400 '"customer" is required' when it is missing, and Dodo uses it for
+  // the receipt. Fail fast with a clear message instead of a misleading
+  // "not configured" error from the provider call.
+  const email = (body.email || '').trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Please enter your email first — the checkout provider needs it to open your payment page.' });
+  }
+  body.email = email;
 
   try {
     let result;
