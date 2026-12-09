@@ -1,7 +1,8 @@
 // AI Lead Machine — storefront logic
 // Email capture: saves locally, then tries POST /api/lead (graceful fallback).
-// NOTE: no delivery email is wired yet — the form only records the lead, it
-// does not send the free pack by itself. See PAYMENTS.md.
+// Delivery: the free starter pack is an instant download — after a successful
+// signup the page shows a direct link to /starter-pack.pdf (no email service
+// is wired yet, so the page never promises "in your inbox").
 // Buy: calls POST /api/checkout (provider "dodo" by default, or the button's
 // data-provider, e.g. "kashier"), which returns a checkout URL when payments
 // are configured, or a waitlist message when they are not yet.
@@ -42,7 +43,9 @@
         console.info('Lead saved locally; /api/lead not reachable yet.', err);
       }
       leadForm.reset();
-      showLead('You\'re in! Thanks — we\'ll be in touch soon. 👻');
+      leadMsg.hidden = false;
+      leadMsg.style.color = '#22c55e';
+      leadMsg.innerHTML = 'You\'re in! Your starter pack is ready — <a href="/starter-pack.pdf" download style="color:#22c55e;text-decoration:underline">download it now (PDF)</a>.';
     });
   }
 
