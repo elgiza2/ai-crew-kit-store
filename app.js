@@ -93,7 +93,7 @@
     var emailInput = document.getElementById('pay-email');
     if (saved) {
       emailInput.value = saved.email;
-      savedName = saved.name || ''; document.getElementById('pay-card-name').value = saved.name || '';
+      savedName = saved.name || ''; if (!document.getElementById('pay-card-name').value) document.getElementById('pay-card-name').value = saved.name || '';
     }
     payWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     (saved && emailInput.value ? document.getElementById('pay-card-number') : emailInput).focus();
