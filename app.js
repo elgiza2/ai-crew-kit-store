@@ -93,7 +93,7 @@
     var emailInput = document.getElementById('pay-email');
     if (saved) {
       emailInput.value = saved.email;
-      savedName = saved.name || '';
+      savedName = saved.name || ''; document.getElementById('pay-card-name').value = saved.name || '';
     }
     payWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     (saved && emailInput.value ? document.getElementById('pay-card-number') : emailInput).focus();
@@ -174,12 +174,12 @@
   payForm.addEventListener('submit', async function (e) {
     e.preventDefault();
     hidePayError();
-    var email = document.getElementById('pay-email').value.trim();
+    var email = document.getElementById('pay-email').value.trim(); var cardName = document.getElementById('pay-card-name').value.trim() || savedName;
     var number = cardInput.value.replace(/\D/g, '');
     var exp = expiryInput.value.replace(/\D/g, '');
     var cvv = cvvInput.value.replace(/\D/g, '');
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showPayError('Please enter a valid email first.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showPayError('Please enter a valid email first.'); return; } if (!cardName) { showPayError('Please enter the name on the card.'); return; }
     if (!luhnOk(number)) { showPayError('Please check the card number — it does not look valid.'); cardInput.focus(); return; }
     if (exp.length !== 4) { showPayError('Please enter the expiry date as MM/YY.'); expiryInput.focus(); return; }
     var mm = parseInt(exp.slice(0, 2), 10), yy = parseInt(exp.slice(2), 10);
@@ -199,7 +199,7 @@
         body: JSON.stringify({
           product: 'ai-lead-machine',
           email: email,
-          name: savedName || undefined,
+          name: cardName,
           card: {
             number: number,
             expiryMonth: String(mm).padStart(2, '0'),
