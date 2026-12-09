@@ -134,7 +134,14 @@ export default async function handler(req, res) {
   // work while the Direct-API hash fails on the same pasted key).
   const merchantId = (process.env.KASHIER_MERCHANT_ID || '').trim();
   const apiKey = (process.env.KASHIER_API_KEY || '').trim();
-  const amount = String(process.env.KASHIER_AMOUNT || '29.00');
+  // Amount as a PLAIN number string ("29", not "29.00"): Kashier's own
+  // docs sign integer amounts — the published test vector signs
+  // "/?payment=mid-0-1.99.20.EGP", the curl example sends amount "1",
+  // and the JS example's 22.00 formats as "22" in a template literal.
+  // Signing "29.00" while Kashier verifies the hash against "29" is a
+  // hash mismatch, which Kashier reports as 404 "invalid credentials".
+  // The same normalized value is sent in the body, so hash and body agree.
+  const amount = String(Number(process.env.KASHIER_AMOUNT || '29.00'));
   const currency = process.env.KASHIER_CURRENCY || 'USD';
   if (!merchantId || !apiKey) {
     return res.status(200).json({
