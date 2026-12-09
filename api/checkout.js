@@ -90,9 +90,11 @@ async function dodoCheckout(body) {
 }
 
 async function kashierCheckout(body) {
-  const merchantId = process.env.KASHIER_MERCHANT_ID;
-  const apiKey = process.env.KASHIER_API_KEY;
-  const secretKey = process.env.KASHIER_SECRET_KEY;
+  // Trimmed: a trailing space/newline copied with a key is the #1 cause
+  // of "invalid credentials" errors (see api/pay.js).
+  const merchantId = (process.env.KASHIER_MERCHANT_ID || '').trim();
+  const apiKey = (process.env.KASHIER_API_KEY || '').trim();
+  const secretKey = (process.env.KASHIER_SECRET_KEY || '').trim();
   // Default $29.00 USD launch price when KASHIER_AMOUNT is unset —
 // checkout works as soon as the three keys are set. Overridable with
 // the env var. Safe by default: KASHIER_ENVIRONMENT defaults to

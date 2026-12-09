@@ -128,8 +128,12 @@ export default async function handler(req, res) {
   const nameOnCard = (body.name || '').trim();
 
   // --- Kashier config ---
-  const merchantId = process.env.KASHIER_MERCHANT_ID;
-  const apiKey = process.env.KASHIER_API_KEY;
+  // Trimmed: a trailing space/newline copied with the key is the #1
+  // cause of "invalid credentials" (the HMAC is computed over the raw
+  // value, while HTTP headers are trimmed server-side — so sessions can
+  // work while the Direct-API hash fails on the same pasted key).
+  const merchantId = (process.env.KASHIER_MERCHANT_ID || '').trim();
+  const apiKey = (process.env.KASHIER_API_KEY || '').trim();
   const amount = String(process.env.KASHIER_AMOUNT || '29.00');
   const currency = process.env.KASHIER_CURRENCY || 'USD';
   if (!merchantId || !apiKey) {
