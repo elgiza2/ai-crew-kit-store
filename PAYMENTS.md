@@ -203,7 +203,7 @@ https://developers.kashier.io/docs/direct-api (+ `/card-form`,
   (`SUCCESS` + `response.card.result === "SUCCESS"` = authenticated).
 - Webhook: same Event format + `x-kashier-signature` verification as
   sessions, so the existing `api/webhook/kashier.js` handles it.
-- Amount: same `KASHIER_AMOUNT` default `29.00` USD — the launch price, charged in USD so the checkout matches the advertised $29 exactly (fixed Dec 9, 2026 — was 2400.00 EGP / ~$44.47).
+- Amount: same `KASHIER_AMOUNT` default `29.00` USD — the launch price, charged in USD so the checkout matches the advertised $29 exactly (fixed Dec 9, 2026 — was 2400.00 EGP / ~$44.47). **Vercel env var is set to `29` (integer, no decimals):** Kashier's own Direct-API examples and hash test-vector all use integer amounts (`"1"`, `"20"`), and the live Direct-API call failed hash verification with `"29.00"` (Dec 9, 2026: live 404 "invalid credentials", test 403 "Forbidden request"). If the integer format also fails, the next suspect is the `KASHIER_API_KEY` values (test/live mix-up) — see "Still blocked" below.
 - Card data is never logged or stored; it is forwarded to Kashier in one
   request and discarded. Collecting card data on our own pages changes
   the store's PCI DSS scope vs. hosted checkout — review compliance
