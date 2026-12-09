@@ -57,34 +57,96 @@
     if (isLink) { checkoutMsg.innerHTML = msg; } else { checkoutMsg.textContent = msg; }
   }
 
-  document.querySelectorAll('[data-buy]').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
-      btn.disabled = true;
-      var original = btn.textContent;
-      btn.textContent = 'Opening secure checkout…';
-      var provider = btn.getAttribute('data-provider') || 'dodo';
-      try {
-        var res = await fetch('/api/checkout?provider=' + encodeURIComponent(provider), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product: 'ai-lead-machine', provider: provider })
-        });
-        var data = await res.json().catch(function () { return {}; });
-        if (data.checkout_url) {
-          window.location.href = data.checkout_url;
-          return;
-        }
-        if (data.waitlist_url) {
-          showCheckout('Checkout opens soon — <a href="' + data.waitlist_url + '">join the waitlist</a> and we will email you the moment it is live.', true);
-        } else {
-          showCheckout(data.message || 'Checkout is not configured yet. Join the waitlist above and we will email you when it opens.');
-        }
-      } catch (err) {
-        showCheckout('Could not reach checkout right now. Please try again, or email hello@ceyo.si.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = original;
+  // Email the visitor already gave us via the free starter-pack form
+  // (saved in localStorage by the lead form). Checkout providers need a
+  // real customer email — Kashier rejects the session without one.
+  function savedLeadEmail() {
+    try {
+      var leads = JSON.parse(localStorage.getItem('ai-lead-machine-leads') || '[]');
+      for (var i = leads.length - 1; i >= 0; i--) {
+        var em = ((leads[i] && leads[i].email) || '').trim();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return { email: em, name: leads[i].name || '' };
       }
+    } catch (err) { /* ignore — fall through to asking */ }
+    return null;
+  }
+
+  // No saved email: ask for it inline next to the pricing, instead of
+  // failing at the provider with a confusing message.
+  function askForEmail(provider, btn, original) {
+    checkoutMsg.hidden = false;
+    checkoutMsg.innerHTML = '';
+    var label = document.createElement('p');
+    label.textContent = 'Enter your email to continue to secure checkout:';
+    label.style.margin = '0 0 8px';
+    var input = document.createElement('input');
+    input.type = 'email';
+    input.placeholder = 'you@example.com';
+    input.setAttribute('aria-label', 'Email for checkout');
+    input.style.cssText = 'font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d4d4d4;border-radius:8px;width:min(320px,100%);margin-right:8px';
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.textContent = 'Continue to secure checkout';
+    go.className = 'btn';
+    go.style.cssText = 'margin-top:8px';
+    var err = document.createElement('p');
+    err.style.cssText = 'color:#f87171;margin:8px 0 0';
+    err.hidden = true;
+    go.addEventListener('click', function () {
+      var em = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        err.textContent = 'Please enter a valid email first.';
+        err.hidden = false;
+        input.focus();
+        return;
+      }
+      err.hidden = true;
+      startCheckout(provider, btn, original, em, '');
+    });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
+    checkoutMsg.appendChild(label);
+    checkoutMsg.appendChild(input);
+    checkoutMsg.appendChild(go);
+    checkoutMsg.appendChild(err);
+    checkoutMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus();
+  }
+
+  async function startCheckout(provider, btn, original, email, name) {
+    btn.disabled = true;
+    btn.textContent = 'Opening secure checkout…';
+    try {
+      var res = await fetch('/api/checkout?provider=' + encodeURIComponent(provider), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: 'ai-lead-machine', provider: provider, email: email, name: name || undefined })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (data.checkout_url) {
+        window.location.href = data.checkout_url;
+        return;
+      }
+      if (data.waitlist_url) {
+        showCheckout('Checkout opens soon — <a href="' + data.waitlist_url + '">join the waitlist</a> and we will email you the moment it is live.', true);
+      } else if (data.error) {
+        showCheckout(data.error);
+      } else {
+        showCheckout(data.message || 'Checkout is not available right now. Please try again, or email hello@ceyo.si.');
+      }
+    } catch (err) {
+      showCheckout('Could not reach checkout right now. Please try again, or email hello@ceyo.si.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  }
+
+  document.querySelectorAll('[data-buy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var provider = btn.getAttribute('data-provider') || 'dodo';
+      var saved = savedLeadEmail();
+      if (saved) { startCheckout(provider, btn, btn.textContent, saved.email, saved.name); return; }
+      askForEmail(provider, btn, btn.textContent);
     });
   });
 })();
