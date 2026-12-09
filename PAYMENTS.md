@@ -49,11 +49,14 @@ Set these in Vercel, Production environment only:
 
 **Preview is still USD/29 with an invalid secret key (uncorrected).** Do not copy the Preview values into Production, and do not treat a Preview test as proof that Production works.
 
-## Supabase: not set up yet
+## Supabase: connected
 
-- **No Supabase project or keys yet as of 10 December 2026** — creation is in progress separately.
-- Update this file when `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` are set in Vercel.
-- Until then, `/api/lead` returns 200 but stores nothing server-side (leads only live in the visitor's `localStorage`), and the payment webhooks cannot record orders.
+- **Project:** "Apps" (org "Apps ads", region eu-west-3), URL https://lxgeetlobyhhytzndpct.supabase.co - never the "Ceyo Email" project (live Ceyo production).
+- **Tables:** `public.store_leads` and `public.store_orders` exist (migration `001_store.sql`).
+- `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` are both set in Vercel (Production + Preview, key type Secret).
+- **Production redeploy:** `dpl_67LEY6rSygfg19WWJE7Cmp5BcZ2o` is READY.
+- **Lead capture verified live:** a test lead posted to `/api/lead` landed as a row in `store_leads` (test row removed afterwards).
+- Paid-order webhooks insert into `store_orders` with the same credentials, so orders will record once Kashier activates the merchant.
 
 ## What to update, and when
 
