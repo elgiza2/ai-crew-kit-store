@@ -178,7 +178,7 @@ export default async function handler(req, res) {
     interactionSource: 'ECOMMERCE',
     reconciliation: {
       webhookUrl: `${siteUrl()}/api/webhook/kashier`,
-      merchantRedirect: `${siteUrl()}/success.html`,
+      merchantRedirect: `${siteUrl()}/success`,
       redirect: true,
     },
     customer: { reference: email, email },
