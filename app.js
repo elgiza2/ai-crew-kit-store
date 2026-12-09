@@ -3,9 +3,11 @@
 // Delivery: the free starter pack is an instant download — after a successful
 // signup the page shows a direct link to /starter-pack.pdf (no email service
 // is wired yet, so the page never promises "in your inbox").
-// Buy: calls POST /api/checkout (provider "dodo" by default, or the button's
-// data-provider, e.g. "kashier"), which returns a checkout URL when payments
-// are configured, or a waitlist message when they are not yet.
+// Buy: ONE on-site checkout. Every [data-buy] button opens the payment form
+// in the pricing card; the form posts email + card to POST /api/pay, which
+// charges the card through the Kashier Direct API server-side. The buyer is
+// never sent to a hosted checkout page. 3-D Secure (common for Egyptian
+// cards) opens inside an on-page iframe and reports back by postMessage.
 
 (function () {
   var leadForm = document.getElementById('lead-form');
@@ -49,17 +51,21 @@
     });
   }
 
-  var checkoutMsg = document.getElementById('checkout-msg');
+  // ---------- on-site checkout ----------
+  var payWrap = document.getElementById('pay-form-wrap');
+  var payForm = document.getElementById('pay-form');
+  var payError = document.getElementById('pay-error');
+  var paySuccess = document.getElementById('pay-success');
+  var threedsWrap = document.getElementById('threeds-wrap');
+  var threedsFrame = document.getElementById('pay-3ds-frame');
+  var payBtn = document.getElementById('pay-btn');
+  var savedName = '';
 
-  function showCheckout(msg, isLink) {
-    if (!checkoutMsg) return;
-    checkoutMsg.hidden = false;
-    if (isLink) { checkoutMsg.innerHTML = msg; } else { checkoutMsg.textContent = msg; }
-  }
+  if (!payForm) return; // checkout markup absent — nothing to wire
 
   // Email the visitor already gave us via the free starter-pack form
-  // (saved in localStorage by the lead form). Checkout providers need a
-  // real customer email — Kashier rejects the session without one.
+  // (saved in localStorage by the lead form). Kashier needs a real
+  // customer email, so prefill it instead of asking again.
   function savedLeadEmail() {
     try {
       var leads = JSON.parse(localStorage.getItem('ai-lead-machine-leads') || '[]');
@@ -71,82 +77,154 @@
     return null;
   }
 
-  // No saved email: ask for it inline next to the pricing, instead of
-  // failing at the provider with a confusing message.
-  function askForEmail(provider, btn, original) {
-    checkoutMsg.hidden = false;
-    checkoutMsg.innerHTML = '';
-    var label = document.createElement('p');
-    label.textContent = 'Enter your email to continue to secure checkout:';
-    label.style.margin = '0 0 8px';
-    var input = document.createElement('input');
-    input.type = 'email';
-    input.placeholder = 'you@example.com';
-    input.setAttribute('aria-label', 'Email for checkout');
-    input.style.cssText = 'font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d4d4d4;border-radius:8px;width:min(320px,100%);margin-right:8px';
-    var go = document.createElement('button');
-    go.type = 'button';
-    go.textContent = 'Continue to secure checkout';
-    go.className = 'btn';
-    go.style.cssText = 'margin-top:8px';
-    var err = document.createElement('p');
-    err.style.cssText = 'color:#f87171;margin:8px 0 0';
-    err.hidden = true;
-    go.addEventListener('click', function () {
-      var em = input.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
-        err.textContent = 'Please enter a valid email first.';
-        err.hidden = false;
-        input.focus();
-        return;
-      }
-      err.hidden = true;
-      startCheckout(provider, btn, original, em, '');
-    });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
-    checkoutMsg.appendChild(label);
-    checkoutMsg.appendChild(input);
-    checkoutMsg.appendChild(go);
-    checkoutMsg.appendChild(err);
-    checkoutMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    input.focus();
+  function showPayError(msg) {
+    payError.hidden = false;
+    payError.textContent = msg;
+    payError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function hidePayError() { payError.hidden = true; payError.textContent = ''; }
+
+  function openPayForm() {
+    paySuccess.hidden = true;
+    threedsWrap.hidden = true;
+    hidePayError();
+    payWrap.hidden = false;
+    var saved = savedLeadEmail();
+    var emailInput = document.getElementById('pay-email');
+    if (saved) {
+      emailInput.value = saved.email;
+      savedName = saved.name || '';
+    }
+    payWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (saved && emailInput.value ? document.getElementById('pay-card-number') : emailInput).focus();
   }
 
-  async function startCheckout(provider, btn, original, email, name) {
-    btn.disabled = true;
-    btn.textContent = 'Opening secure checkout…';
-    try {
-      var res = await fetch('/api/checkout?provider=' + encodeURIComponent(provider), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: 'ai-lead-machine', provider: provider, email: email, name: name || undefined })
-      });
-      var data = await res.json().catch(function () { return {}; });
-      if (data.checkout_url) {
-        window.location.href = data.checkout_url;
-        return;
-      }
-      if (data.waitlist_url) {
-        showCheckout('Checkout opens soon — <a href="' + data.waitlist_url + '">join the waitlist</a> and we will email you the moment it is live.', true);
-      } else if (data.error) {
-        showCheckout(data.error);
-      } else {
-        showCheckout(data.message || 'Checkout is not available right now. Please try again, or email hello@ceyo.si.');
-      }
-    } catch (err) {
-      showCheckout('Could not reach checkout right now. Please try again, or email hello@ceyo.si.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = original;
+  function showPaySuccess(data) {
+    payWrap.hidden = true;
+    threedsWrap.hidden = true;
+    hidePayError();
+    var email = (data && data.email) || document.getElementById('pay-email').value.trim();
+    var ref = (data && (data.orderReference || data.transactionId)) || '';
+    document.getElementById('pay-success-email').textContent = email;
+    document.getElementById('pay-success-ref').textContent = ref ? 'Order ' + ref : '';
+    paySuccess.hidden = false;
+    paySuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // --- input formatting ---
+  var cardInput = document.getElementById('pay-card-number');
+  var expiryInput = document.getElementById('pay-expiry');
+  var cvvInput = document.getElementById('pay-cvv');
+
+  cardInput.addEventListener('input', function () {
+    var d = cardInput.value.replace(/\D/g, '').slice(0, 19);
+    cardInput.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+  expiryInput.addEventListener('input', function () {
+    var d = expiryInput.value.replace(/\D/g, '').slice(0, 4);
+    if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
+    expiryInput.value = d;
+  });
+  cvvInput.addEventListener('input', function () {
+    cvvInput.value = cvvInput.value.replace(/\D/g, '').slice(0, 4);
+  });
+
+  function luhnOk(digits) {
+    var sum = 0, dbl = false;
+    for (var i = digits.length - 1; i >= 0; i--) {
+      var d = digits.charCodeAt(i) - 48;
+      if (dbl) { d *= 2; if (d > 9) d -= 9; }
+      sum += d; dbl = !dbl;
+    }
+    return digits.length >= 13 && sum % 10 === 0;
+  }
+
+  // --- 3-D Secure: Kashier posts a message from the iframe when the bank
+  // challenge finishes (docs: /docs/direct-api/3d-secure). The message is a
+  // UI signal only — the webhook is what confirms the payment.
+  var threedsDone = false;
+  function onThreedsMessage(e) {
+    var msg = e.data || {};
+    if (msg.message !== 'merchantStoreRedirect' || !msg.params || threedsDone) return;
+    threedsDone = true;
+    threedsWrap.hidden = true;
+    if (msg.params.status === 'SUCCESS' &&
+        msg.params.response && msg.params.response.card &&
+        msg.params.response.card.result === 'SUCCESS') {
+      showPaySuccess({ email: document.getElementById('pay-email').value.trim() });
+    } else {
+      showPayError('3-D Secure authentication did not complete — your card was not charged. Please try again or use a different card.');
     }
   }
+  window.addEventListener('message', onThreedsMessage, false);
+
+  function showThreeds(data) {
+    payWrap.hidden = true;
+    hidePayError();
+    threedsDone = false;
+    threedsWrap.hidden = false;
+    if (data.redirectUrl) {
+      threedsFrame.src = data.redirectUrl;
+    } else if (data.redirectHtml) {
+      threedsFrame.srcdoc = data.redirectHtml;
+    }
+    threedsWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  payForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    hidePayError();
+    var email = document.getElementById('pay-email').value.trim();
+    var number = cardInput.value.replace(/\D/g, '');
+    var exp = expiryInput.value.replace(/\D/g, '');
+    var cvv = cvvInput.value.replace(/\D/g, '');
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showPayError('Please enter a valid email first.'); return; }
+    if (!luhnOk(number)) { showPayError('Please check the card number — it does not look valid.'); cardInput.focus(); return; }
+    if (exp.length !== 4) { showPayError('Please enter the expiry date as MM/YY.'); expiryInput.focus(); return; }
+    var mm = parseInt(exp.slice(0, 2), 10), yy = parseInt(exp.slice(2), 10);
+    var now = new Date(), curYY = now.getFullYear() % 100, curMM = now.getMonth() + 1;
+    if (mm < 1 || mm > 12 || yy < curYY || (yy === curYY && mm < curMM)) {
+      showPayError('Please check the card expiry date.'); expiryInput.focus(); return;
+    }
+    if (!/^\d{3,4}$/.test(cvv)) { showPayError('Please enter the 3-digit security code from the back of your card.'); cvvInput.focus(); return; }
+
+    payBtn.disabled = true;
+    var original = payBtn.textContent;
+    payBtn.textContent = 'Processing…';
+    try {
+      var res = await fetch('/api/pay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product: 'ai-lead-machine',
+          email: email,
+          name: savedName || undefined,
+          card: {
+            number: number,
+            expiryMonth: String(mm).padStart(2, '0'),
+            expiryYear: String(yy).padStart(2, '0'),
+            cvv: cvv
+          }
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (data.success) { showPaySuccess(data); return; }
+      if (data.threeDs) { showThreeds(data); return; }
+      if (data.waitlist_url) {
+        showPayError('Checkout opens soon — join the waitlist and we will email you the moment it is live.');
+        return;
+      }
+      showPayError(data.error || data.message || 'Payment could not be completed — please try again shortly.');
+    } catch (err) {
+      showPayError('Could not reach checkout right now. Please try again, or email hello@ceyo.si.');
+    } finally {
+      payBtn.disabled = false;
+      payBtn.textContent = original;
+    }
+  });
 
   document.querySelectorAll('[data-buy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var provider = btn.getAttribute('data-provider') || 'dodo';
-      var saved = savedLeadEmail();
-      if (saved) { startCheckout(provider, btn, btn.textContent, saved.email, saved.name); return; }
-      askForEmail(provider, btn, btn.textContent);
-    });
+    btn.addEventListener('click', function () { openPayForm(); });
   });
 })();

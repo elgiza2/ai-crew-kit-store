@@ -11,7 +11,7 @@
 //   kashier — Kashier Payment Sessions v3 (current API, Dec 8, 2026):
 //             POST {test-api|api}.kashier.io/v3/payment/sessions with headers
 //             Authorization: <secret key> and api-key: <api key>.
-//             Body: amount (string, e.g. "2400.00"), currency, order (unique),
+//             Body: amount (string, e.g. "29.00"), currency, order (unique),
 //             merchantId, merchantRedirect, display "en", type "one-time".
 //             Returns {sessionUrl, sessionId}.
 //             NOTE: the old signed-URL hash formula (checkout.kashier.io with
@@ -31,12 +31,12 @@
 //   KASHIER_MERCHANT_ID  MID-... (required for Kashier)
 //   KASHIER_API_KEY      Payment API key (required for Kashier)
 //   KASHIER_SECRET_KEY   Secret key (required for Kashier)
-//   KASHIER_AMOUNT       e.g. "2400.00" — EGP amount charged via Kashier.
-//                        Defaults to "2400.00" (the ~$49 launch price) when unset,
+//   KASHIER_AMOUNT       e.g. "29.00" — USD amount charged via Kashier.
+//                        Defaults to "29.00" (the launch price) when unset,
 //                        so checkout works as soon as the three keys are set;
 //                        set the env var to change the price. The webhook
 //                        (api/webhook/kashier.js) uses the same default.
-//   KASHIER_CURRENCY     default "EGP" (Kashier sessions accept EGP, USD, GBP, EUR)
+//   KASHIER_CURRENCY     default "USD" (Kashier sessions accept EGP, USD, GBP, EUR)
 //   KASHIER_ENVIRONMENT  "test_mode" (default) or "live_mode"
 //   SITE_URL             e.g. https://ai-crew-kit-store.vercel.app (default is that URL)
 
@@ -93,11 +93,11 @@ async function kashierCheckout(body) {
   const merchantId = process.env.KASHIER_MERCHANT_ID;
   const apiKey = process.env.KASHIER_API_KEY;
   const secretKey = process.env.KASHIER_SECRET_KEY;
-  // Default EGP price (~$49) when KASHIER_AMOUNT is unset — checkout works as
-  // soon as the three keys are set. Overridable with the env var. Safe by
-  // default: KASHIER_ENVIRONMENT defaults to test_mode, so no real money
-  // moves until live_mode is explicitly set.
-  const amount = process.env.KASHIER_AMOUNT || '2400.00';
+  // Default $29.00 USD launch price when KASHIER_AMOUNT is unset —
+// checkout works as soon as the three keys are set. Overridable with
+// the env var. Safe by default: KASHIER_ENVIRONMENT defaults to
+// test_mode, so no real money moves until live_mode is explicitly set.
+  const amount = process.env.KASHIER_AMOUNT || '29.00';
   if (!merchantId || !apiKey || !secretKey) return { configured: false, provider: 'kashier' };
   const environment = process.env.KASHIER_ENVIRONMENT || 'test_mode';
   const baseUrl = environment === 'live_mode'
@@ -111,7 +111,7 @@ async function kashierCheckout(body) {
     headers: { Authorization: secretKey, 'api-key': apiKey, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       amount: String(amount),
-      currency: process.env.KASHIER_CURRENCY || 'EGP',
+      currency: process.env.KASHIER_CURRENCY || 'USD',
       order,
       merchantId,
       merchantRedirect: `${siteUrl()}/success.html`,

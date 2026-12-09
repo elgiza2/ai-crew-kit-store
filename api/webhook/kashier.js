@@ -17,8 +17,8 @@
 //
 // Env vars:
 //   KASHIER_API_KEY      Payment API key (signature verification — required)
-//   KASHIER_AMOUNT       e.g. "2400.00" — expected EGP amount (required)
-//   KASHIER_CURRENCY     default "EGP"
+//   KASHIER_AMOUNT       e.g. "29.00" — expected USD amount (required)
+//   KASHIER_CURRENCY     default "USD"
 //   SUPABASE_URL, SUPABASE_SERVICE_KEY — for writing store_orders (see
 //                        supabase/migrations/001_store.sql — must be run first)
 
@@ -89,8 +89,8 @@ export default async function handler(req, res) {
   // Same default as api/checkout.js — the amount the checkout charges when
   // KASHIER_AMOUNT is unset. Keep the two in sync or a real payment will
   // fail this check and never be stored.
-  const expectedAmount = Number(process.env.KASHIER_AMOUNT || '2400.00');
-  const expectedCurrency = process.env.KASHIER_CURRENCY || 'EGP';
+  const expectedAmount = Number(process.env.KASHIER_AMOUNT || '29.00');
+  const expectedCurrency = process.env.KASHIER_CURRENCY || 'USD';
   if (Number(data.amount) !== expectedAmount || data.currency !== expectedCurrency) {
     console.warn('Kashier webhook amount/currency mismatch', data.amount, data.currency, 'expected', expectedAmount, expectedCurrency);
     return res.status(200).json({ ok: true, verified: true, stored: false, note: 'Amount/currency mismatch — not stored' });

@@ -128,7 +128,7 @@ https://developers.kashier.io — **Payment Sessions v3**
    - Payment API key (used for creating sessions AND for webhook signatures)
    - Secret key (used as the `Authorization` header for API calls)
    Test and live have different keys — use the matching set.
-3. Decide the EGP price for the product and note it exactly (e.g. `2400.00`).
+3. The price is fixed: **$29.00 USD** (launch price for the first 100 buyers, then $49). Kashier charges USD directly — no EGP conversion.
 
 ### Environment variables
 
@@ -137,8 +137,8 @@ https://developers.kashier.io — **Payment Sessions v3**
 | `KASHIER_MERCHANT_ID` | **Yes, for Kashier sales** | `MID-...` |
 | `KASHIER_API_KEY` | **Yes, for Kashier sales** | Payment API key (also verifies webhooks) |
 | `KASHIER_SECRET_KEY` | **Yes, for Kashier sales** | Secret key (the `Authorization` header) |
-| `KASHIER_AMOUNT` | Optional — defaults to `2400.00` | e.g. `2400.00` — amount string, EGP | The checkout and the webhook both default to `2400.00` (the ~$49 launch price) when this is unset, so Kashier sales work as soon as the three keys above are set. Set the var to change the price. Safe by default: `KASHIER_ENVIRONMENT` defaults to `test_mode`, so no real money moves until `live_mode` is set. |
-| `KASHIER_CURRENCY` | Recommended | `EGP` (sessions also accept USD, GBP, EUR) |
+| `KASHIER_AMOUNT` | Optional — defaults to `29.00` | e.g. `29.00` — amount string, USD | The checkout and the webhook both default to `29.00` USD (the $29 launch price) when this is unset, so Kashier sales work as soon as the three keys above are set. Set the var to change the price. Safe by default: `KASHIER_ENVIRONMENT` defaults to `test_mode`, so no real money moves until `live_mode` is set. |
+| `KASHIER_CURRENCY` | Recommended | `USD` (sessions also accept EGP, GBP, EUR) |
 | `KASHIER_ENVIRONMENT` | Yes, to go live | `live_mode` (default `test_mode`) |
 
 ### Checkout flow (implemented in `api/checkout.js`, provider `kashier`)
@@ -172,6 +172,47 @@ https://developers.kashier.io — **Payment Sessions v3**
   fulfil manually from the Kashier dashboard.
 
 ---
+
+## Option B2 — Kashier Direct API: on-site checkout (live code Dec 9, 2026, NOT yet deployed/tested)
+
+The hosted Payment Sessions flow above works, but the buyer leaves the
+store for Kashier's page. The store now uses the **Direct API** instead:
+the buyer pays in the store's own card form; `api/pay.js` charges the
+card server-side. Docs verified Dec 9, 2026:
+https://developers.kashier.io/docs/direct-api (+ `/card-form`,
+`/hashing`, `/3d-secure`, `/webhooks`).
+
+- Endpoint: `POST https://fep.kashier.io/v3/orders/` (live) /
+  `https://test-fep.kashier.io/v3/orders/` (test).
+- Auth: one `Kashier-Hash` header — HMAC-SHA256 hex of
+  `/?payment={mid}.{reference}.{amount}.{currency}`, keyed with the
+  **Payment API Key** (not the secret key). No card save/token is sent,
+  so no customerReference is appended to the signed string.
+- Request: `apiOperation: "PAY"`, `paymentMethod: {type: "CARD", card:
+  {number, nameOnCard, expiry {month, year}, securityCode}}`,
+  `order: {reference, amount, currency, description}`,
+  `interactionSource: "ECOMMERCE"`, `reconciliation: {webhookUrl:
+  /api/webhook/kashier, merchantRedirect: /success.html, redirect: true}`,
+  `customer: {reference: email, email}`, `merchantId`, `newPaymentUI: true`.
+- Success: `response.result === "SUCCESS"` + status `CAPTURED` (or
+  `AUTHORIZED`) / `transactionResponseCode "00"` → in-page success state.
+- 3-D Secure (most Egyptian cards are challenged): response
+  `operation: "3dsecure_verify"`, status `AUTHENTICATION_INITIATED`,
+  `authentication.redirectUrl` — shown in an on-page iframe; Kashier
+  posts a `merchantStoreRedirect` message when the bank challenge ends
+  (`SUCCESS` + `response.card.result === "SUCCESS"` = authenticated).
+- Webhook: same Event format + `x-kashier-signature` verification as
+  sessions, so the existing `api/webhook/kashier.js` handles it.
+- Amount: same `KASHIER_AMOUNT` default `29.00` USD — the launch price, charged in USD so the checkout matches the advertised $29 exactly (fixed Dec 9, 2026 — was 2400.00 EGP / ~$44.47).
+- Card data is never logged or stored; it is forwarded to Kashier in one
+  request and discarded. Collecting card data on our own pages changes
+  the store's PCI DSS scope vs. hosted checkout — review compliance
+  before going live (Kashier's own warning on the Direct API page).
+- The old hosted flow (`api/checkout.js`, Payment Sessions v3) is still
+  in the repo but no longer called by the storefront. The Dodo button
+  was removed from the UI (Dodo was never live — no keys yet); `api/checkout.js`'
+  Dodo path is ready to use the moment `DODO_API_KEY` + `DODO_PRODUCT_ID`
+  are set (see Option A above).
 
 ## Shared: order storage (Supabase)
 
@@ -207,7 +248,7 @@ fulfilled manually from the Dodo/Kashier dashboards.
   `DODO_ENVIRONMENT=live_mode`.
 - **Add Kashier second** — for Egyptian buyers who prefer EGP/local cards.
   Minimum: `KASHIER_MERCHANT_ID` + `KASHIER_API_KEY` +
-  `KASHIER_SECRET_KEY` (the amount defaults to `2400.00` EGP unless
+  `KASHIER_SECRET_KEY` (the amount defaults to `29.00` USD unless
   `KASHIER_AMOUNT` is set). **Legacy note:** the old signed-URL hosted
   checkout (`checkout.kashier.io` + HMAC-SHA256 hash) is NOT used — it is
   not in Kashier's current docs. The implemented path is Payment Sessions
