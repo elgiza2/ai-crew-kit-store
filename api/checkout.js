@@ -151,7 +151,7 @@ export default async function handler(req, res) {
 
   let body = {};
   try { body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); } catch { /* ignore */ }
-  const provider = (req.query?.provider || body.provider || 'dodo').toString().toLowerCase();
+  const provider = (req.query?.provider || body.provider || 'kashier').toString().toLowerCase();
 
   if (body.product && body.product !== PRODUCT.id) {
     return res.status(400).json({ error: 'Unknown product' });
