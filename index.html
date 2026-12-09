@@ -402,7 +402,7 @@ footer{padding:0 4.2vw 36px}
           <label class="pay-field">
             <span>Email for your receipt and download link</span>
             <input id="pay-email" type="email" placeholder="you@example.com" autocomplete="email" required>
-          </label>
+          </label><label class="pay-field"><span>Name on card</span><input id="pay-card-name" type="text" placeholder="Name as shown on the card" autocomplete="cc-name" required></label>
           <label class="pay-field">
             <span>Card number</span>
             <input id="pay-card-number" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number" required>
@@ -418,7 +418,7 @@ footer{padding:0 4.2vw 36px}
             </label>
           </div>
           <button id="pay-btn" type="submit" class="btn btn-block">Pay $29</button>
-          form>
+  </form>
         <p id="pay-error" class="pay-error" hidden></p>
       </div>
 
