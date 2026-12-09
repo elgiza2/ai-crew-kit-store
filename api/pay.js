@@ -60,8 +60,14 @@ function siteUrl() {
   return (process.env.SITE_URL || 'https://ai-crew-kit-store.vercel.app').replace(/\/$/, '');
 }
 
-function orderRef(prefix) {
-  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+function orderRef() {
+  // Numeric-only reference (timestamp + random digits), matching Kashier's
+  // own examples ("1697457648576", "TEST-ORD-…"): the Direct API rejected
+  // the earlier "alm_…" reference with 404 "invalid credentials", and the
+  // reference format is the last unverified hash input — everything else
+  // (endpoint, headers, hash algorithm incl. Kashier's published test
+  // vector, amount, currency, merchantId) is verified against the docs.
+  return `${Date.now()}${Math.floor(Math.random() * 900 + 100)}`;
 }
 
 function luhnOk(digits) {
@@ -138,7 +144,7 @@ export default async function handler(req, res) {
     ? 'https://fep.kashier.io'
     : 'https://test-fep.kashier.io';
 
-  const reference = orderRef('alm');
+  const reference = orderRef();
   const hash = kashierHash(merchantId, reference, amount, currency, apiKey);
 
   const payload = {
