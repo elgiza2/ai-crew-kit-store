@@ -123,9 +123,10 @@ async function kashierCheckout(body) {
       description: `${PRODUCT.name} — one-time digital product`,
       expireAt,
       maxFailureAttempts: 3,
-      customer: { email: body.email }, // required by Kashier v3 — the
-      // handler rejects the request before this point when no valid email
-      // was sent, so this is never undefined.
+      customer: { email: body.email, reference: body.email }, // Kashier v3
+      // requires BOTH customer.email and customer.reference (400
+      // '"customer.reference" is required' without it — seen live Dec 9).
+      // The buyer email is the stable customer identifier (no accounts).
       metaData: { product: PRODUCT.id },
     }),
   });
