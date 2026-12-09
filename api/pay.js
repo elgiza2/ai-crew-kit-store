@@ -238,6 +238,16 @@ export default async function handler(req, res) {
   // --- Declined / failed ---
   if (!kashierRes.ok || r.result === 'FAILURE' || r.result === 'ERROR') {
     console.error('Kashier Direct API decline', reference, kashierRes.status, r.transactionResponseCode || '', kashierMessage || '');
+    // Auth/config failures (401/403/404) are OUR problem, not the buyer's:
+    // never show Kashier's raw "invalid credentials" to a buyer — show a
+    // friendly message and let the server log carry the real reason.
+    if (kashierRes.status === 401 || kashierRes.status === 403 || kashierRes.status === 404) {
+      return res.status(502).json({
+        error: 'Checkout is temporarily unavailable — please try again in a few minutes, or email hello@ceyo.si and we will help you order.',
+        amount,
+        currency,
+      });
+    }
     return res.status(402).json({
       error: kashierMessage || 'Your card was declined. Please check the card details or try a different card.',
       amount,

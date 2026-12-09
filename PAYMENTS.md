@@ -203,7 +203,7 @@ https://developers.kashier.io/docs/direct-api (+ `/card-form`,
   (`SUCCESS` + `response.card.result === "SUCCESS"` = authenticated).
 - Webhook: same Event format + `x-kashier-signature` verification as
   sessions, so the existing `api/webhook/kashier.js` handles it.
-- Amount: same `KASHIER_AMOUNT` default `29.00` USD — the launch price, charged in USD so the checkout matches the advertised $29 exactly (fixed Dec 9, 2026 — was 2400.00 EGP / ~$44.47). **Vercel env var is set to `29` (integer, no decimals):** Kashier's own Direct-API examples and hash test-vector all use integer amounts (`"1"`, `"20"`), and the live Direct-API call failed hash verification with `"29.00"` (Dec 9, 2026: live 404 "invalid credentials", test 403 "Forbidden request"). If the integer format also fails, the next suspect is the `KASHIER_API_KEY` values (test/live mix-up) — see "Still blocked" below.
+- Amount: same `KASHIER_AMOUNT` default `29.00` USD — the launch price, charged in USD so the checkout matches the advertised $29 exactly (fixed Dec 9, 2026 — was 2400.00 EGP / ~$44.47). Vercel env var is set to `29` (integer, no decimals).
 - Card data is never logged or stored; it is forwarded to Kashier in one
   request and discarded. Collecting card data on our own pages changes
   the store's PCI DSS scope vs. hosted checkout — review compliance
@@ -230,6 +230,44 @@ Run it in a Supabase project for the store (do NOT run it against the live
 Ceyo production database). Until it is run and the vars are set, leads are
 kept only in the visitor's browser (`localStorage`) and orders must be
 fulfilled manually from the Dodo/Kashier dashboards.
+
+## BLOCKED — Kashier Direct API rejects the merchant (Dec 9, 2026, live-tested)
+
+The on-site Direct checkout is deployed, but Kashier's FEP answers every
+call with an auth error — **live: HTTP 404 "invalid credentials"**,
+**test: HTTP 403 "Forbidden request"** — so no card can be charged yet.
+Everything checkable from the outside is verified correct:
+
+- Hash algorithm reproduces Kashier's own published test vector exactly
+  (`/?payment=mid-0-1.99.20.EGP` + key `11111` →
+  `606a8a1307d64caf4e2e9bb724738f115a8972c27eccb2a8acd9194c357e4bec`).
+- Endpoint, method, headers, body shape match the docs + OpenAPI spec.
+- Amount tried as `"29.00"` and `"29"`; reference tried as `"alm_…"` and
+  numeric-only; credentials are `.trim()`ed in code; currency USD and
+  merchantId are proven good — **the hosted sessions flow still creates a
+  real live session with the same keys**
+  (`POST /api/checkout?provider=kashier` → `payments.kashier.io/session/…?mode=live`).
+
+So the failure is account-side, not code-side. Two possible causes, both
+need Hamza in the Kashier dashboard (merchant.kashier.io → Integrations):
+
+1. **The `KASHIER_API_KEY` in Vercel is not the live Payment API Key**
+   for this merchant (test/live mix-up, or swapped with the secret key).
+   The sessions endpoint authenticates mainly via the secret key, so a
+   wrong API key would not break sessions — but it breaks the Direct hash.
+   Re-copy the **live** Payment API Key (and Secret Key) carefully, with
+   no trailing spaces, into the Vercel **production** env vars, redeploy,
+   and re-test `POST /api/pay` with a decline card.
+2. **Direct API (FEP) is not enabled for the merchant account.** The
+   sessions product works, but the Direct API is a separate surface.
+   Confirm it is enabled for the account, or ask Kashier support to
+   enable it.
+
+Until one of those lands, the storefront's pay form shows a friendly
+"temporarily unavailable" message on auth failures (never Kashier's raw
+error). Workaround if selling cannot wait: the hosted sessions flow
+(`api/checkout.js`, provider `kashier`) works live at $29 USD — it just
+redirects the buyer to Kashier's hosted page, which Hamza asked to avoid.
 
 ## Still NOT wired (do not promise it to buyers)
 
